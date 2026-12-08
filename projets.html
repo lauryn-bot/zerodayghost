@@ -10,7 +10,9 @@
     <meta property="og:title" content="Lauryn Hecque--Nascimento | Portfolio Cyber">
     <meta property="og:description" content="Découvrez mes projets, certifications et compétences en cybersécurité défensive (Blue Team) et OSINT.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <style>
         /* SÉCURITÉ ANTI-DÉBORDEMENT POUR TOUT LE SITE */
@@ -167,6 +169,19 @@
 
         p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 15px; }
 
+        /* --- DATE ET CONTEXTE DU PROJET --- */
+        .project-meta {
+            margin: -8px 0 15px 0;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-meta span {
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
         /* --- LISTE DES COMPÉTENCES ACQUISES --- */
         .card ul {
             list-style: none;
@@ -312,6 +327,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -338,6 +354,7 @@
             <!-- PROJET 1 : MINI-SOC WAZUH -->
             <div class="card" data-category="security networking automation">
                 <h4>Déploiement Mini-SOC (Wazuh)</h4>
+                <p class="project-meta">23/09/26 <span>· Projet personnel en binôme</span></p>
                 <p>Création d'une infrastructure de détection et réponse aux incidents de A à Z sur un parc hybride (Windows/Linux) avec Wazuh et Sysmon.</p>
                 
                 <ul>
@@ -348,7 +365,7 @@
 
                 <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
                     <a href="projet-soc-wazuh.html" class="project-link" style="margin-bottom: 0;">Consulter le compte-rendu technique</a>
-                    <a href="Rapport_Mini-SOC_BlueScop (1).pdf" target="_blank" class="project-link" style="margin-bottom: 0; color: #94a3b8;">Voir le rapport complet (PDF)</a>
+                    <a href="Rapport_Mini-SOC_BlueScop%20(1).pdf" target="_blank" class="project-link" style="margin-bottom: 0; color: #94a3b8;">Voir le rapport complet (PDF)</a>
                 </div>
                 
                 <div>
@@ -361,6 +378,8 @@
             
             <div class="card" data-category="networking security">
                 <h4>VPN Site-to-Site (IPsec)</h4>
+                <p class="project-meta">04/03/26</p>
+                <!-- Ajoute le contexte si tu veux, ex. : <span>· TP de cours</span> ou <span>· Projet personnel</span> -->
                 <p>Configuration d'un réseau privé virtuel (VPN) sous Cisco Packet Tracer, intégrant le chiffrement AES et l'authentification IKE.</p>
                 
                 <ul>
@@ -380,6 +399,7 @@
             <!-- PROJET 2 -->
             <div class="card" data-category="networking automation">
                 <h4>Haute Disponibilité (HSRP)</h4>
+                <p class="project-meta">06/07/26 <span>· Projet personnel en binôme</span></p>
                 <p>Déploiement d'une architecture réseau redondante sous Cisco Packet Tracer, implémentant le protocole HSRP pour assurer la continuité de service.</p>
                 
                 <ul>
@@ -399,6 +419,8 @@
             <!-- PROJET 3 -->
             <div class="card" data-category="automation networking">
                 <h4>Subnet Calculator (Automation)</h4>
+                <p class="project-meta">07/07/26 <span>· Code publié sur GitHub</span></p>
+                <!-- Ajoute le contexte si tu veux (projet personnel, seule ou en binôme) -->
                 <p>Outil d'automatisation réseau développé en Python permettant de calculer les adresses réseau, broadcast et hôtes via une interface Web.</p>
                 
                 <ul>
@@ -407,7 +429,7 @@
                     <li><strong>Versionnement :</strong> Utilisation de Git/GitHub pour la gestion et le partage du code source.</li>
                 </ul>
                 
-                <a href="https://github.com/lauryn-bot/Subnet-Calculator-Pro.git" target="_blank" class="project-link">→ Voir le Code (GitHub)</a>
+                <a href="https://github.com/lauryn-bot/Subnet-Calculator-Pro" target="_blank" class="project-link">→ Voir le Code (GitHub)</a>
                 
                 <div>
                     <span class="badge">Python</span>
@@ -419,6 +441,7 @@
             <!-- PROJET 4 -->
             <div class="card" data-category="security osint">
                 <h4>Entraînement Offensif/Défensif</h4>
+                <p class="project-meta">En continu <span>· Entraînement régulier sur TryHackMe</span></p>
                 <p>Identification de failles applicatives (OWASP Top 10) et collecte de données publiques (OSINT) sur TryHackMe. <strong>Top 5% Mondial.</strong></p>
                 
                 <ul>
@@ -445,44 +468,10 @@
                 </div>
             </div>
 
-            <!-- NOUVEAU PROJET CTF DGA -->
-            <div class="card" data-category="security osint">
-                <h4>CTF Deep Threats (DGA)</h4>
-                <p>Participation au challenge de cybersécurité et d'investigation numérique organisé par la Direction Générale de l'Armement (Campus OSINT). <strong>Classé 184ᵉ / 487 équipes.</strong></p>
-                
-                <ul>
-                    <li><strong>Investigation (OSINT) :</strong> Collecte, croisement et analyse d'informations en sources ouvertes pour traquer des menaces.</li>
-                    <li><strong>Travail d'équipe :</strong> Coordination, répartition des tâches et communication sous contrainte de temps.</li>
-                    <li><strong>Gouvernance & Reporting :</strong> Rédaction de rapports d'incident et propositions de remédiation (Blue Team).</li>
-                </ul>
-
-                <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
-                    <!-- Lien 1 : PDF/Image -->
-                    <a href="DeepThreatsOSINT_Certificat.png" target="_blank" class="project-link" style="margin-bottom: 0;">
-                        Voir le certificat (Format Image/PDF)
-                    </a>
-                    
-                    <!-- Lien 2 : Vérification en ligne -->
-                    <a href="https://badgify.eu/verify?id=ID-ABECUQA" target="_blank" class="project-link" style="margin-bottom: 0; color: #3e9b85;">
-                        Voir le certificat officiel (Vérifié en ligne)
-                    </a>
-                    
-                    <!-- Lien 3 : Ton Write-Up -->
-                    <a href="writeups.html" class="project-link" style="margin-bottom: 0;">
-                        Lire mon rapport d'investigation (Write-Up)
-                    </a>
-                </div>
-                
-                <div>
-                    <span class="badge">OSINT</span>
-                    <span class="badge">Threat Intelligence</span>
-                    <span class="badge">Cybersécurité</span>
-                </div>
-            </div>
-
             <!-- PROJET 6 -->
             <div class="card" data-category="security osint">
                 <h4>Atelier Forensic (CyberSup)</h4>
+                <p class="project-meta">20/05/26 <span>· Atelier CyberSup</span></p>
                 <p>Résolution d'enquêtes numériques via la collecte d'informations en sources ouvertes (OSINT) et la géolocalisation d'images (GeoINT).</p>
                 
                 <ul>
