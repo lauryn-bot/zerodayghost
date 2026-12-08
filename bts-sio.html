@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS SIO SISR | Lauryn Hecque--Nascimento</title>
+    <meta name="description" content="Portfolio de professionnalisation BTS SIO option SISR : parcours, tableau de synthèse, réalisations, veille technologique.">
+    <meta property="og:title" content="BTS SIO SISR | Lauryn Hecque--Nascimento">
+    <meta property="og:description" content="Parcours de professionnalisation, tableau de synthèse et réalisations professionnelles.">
+    <meta property="og:type" content="website">
+    <!-- Ajoute ici <meta property="og:image" content="..."> avec une vraie image, ou laisse sans -->
+
+    <style>
+        :root {
+            --primary: #050a14;
+            --secondary: #38bdf8;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --bg-card: #0f172a;
+            --accent-card-border: rgba(56, 189, 248, 0.2);
+            --accent-badge: #1e293b;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--primary);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ---------- Navigation (identique aux autres pages) ---------- */
+        nav {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+            width: fit-content;
+            max-width: 95%;
+            margin: 20px auto 0;
+            padding: 15px 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-card-border);
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active { color: var(--secondary); }
+
+        /* ---------- En-tête de la page ---------- */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 10% 20px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin: 0 0 15px;
+            padding: 6px 16px;
+            background: var(--accent-badge);
+            color: var(--secondary);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-sub {
+            margin: 0 0 30px;
+            color: var(--text-dim);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: var(--secondary);
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border-color: var(--accent-card-border);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--primary);
+            border-color: var(--secondary);
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 10%;
+        }
+
+        h3 {
+            margin: 0 0 30px;
+            padding-left: 20px;
+            color: #fff;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+            border-left: 5px solid var(--secondary);
+        }
+
+        h4 {
+            margin: 0 0 15px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        section > p,
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin: 0 0 15px;
+        }
+
+        .group-title {
+            margin: 40px 0 20px;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .group-title:first-of-type { margin-top: 0; }
+
+        /* ---------- Cartes ---------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-card-border);
+            border-radius: 6px;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card ul {
+            margin: 0 0 15px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .card li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 6px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        .card strong { color: var(--text-main); }
+
+        .period {
+            margin: -8px 0 12px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--accent-badge);
+            color: var(--secondary);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card > .badge {
+            align-self: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .comp-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 18px;
+        }
+
+        .comp-badges .badge {
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--text-main);
+        }
+
+        .card-links {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- Frise du parcours ---------- */
+        .timeline {
+            position: relative;
+            margin: 30px 0 0;
+            padding: 0 0 0 30px;
+            list-style: none;
+            border-left: 2px solid var(--accent-card-border);
+        }
+
+        .timeline li {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: -38px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: var(--secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        .timeline .date {
+            display: block;
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline .title {
+            display: block;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .timeline .place {
+            display: block;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Tableau de synthèse ---------- */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-card-border);
+            border-radius: 6px;
+        }
+
+        table.synthese {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .synthese th,
+        .synthese td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .synthese thead th {
+            background: var(--accent-badge);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .synthese thead th.comp,
+        .synthese td.check {
+            width: 95px;
+            text-align: center;
+        }
+
+        .synthese td { color: var(--text-dim); }
+
+        .synthese td strong { color: var(--text-main); }
+
+        .synthese .group-row th {
+            background: rgba(56, 189, 248, 0.06);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .synthese td.check {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .synthese tfoot td {
+            color: var(--text-main);
+            font-weight: 700;
+            border-bottom: none;
+        }
+
+        .note {
+            margin-top: 15px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* ---------- Pied de page et bouton haut ---------- */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            padding: 12px 18px;
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        #backToTop:hover { background: #fff; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-badge); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        @media (max-width: 768px) {
+            body, html { overflow-x: hidden; }
+            nav {
+                width: 95%;
+                padding: 12px 10px;
+                gap: 8px;
+                border-radius: 12px;
+            }
+            nav a { font-size: 0.75rem; }
+            .hero { padding: 50px 5% 10px; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 40px 5%; }
+            h3 { font-size: 1.8rem; text-align: center; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="bts-sio.html" class="active" aria-current="page">BTS SIO</a>
+        <a href="competences-certif.html">Compétences &amp; Certif</a>
+        <a href="projets.html">Projets</a>
+        <a href="writeups.html">Write-Ups</a>
+        <a href="outils-veille.html">Outils &amp; Veille</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="experiences-diplomes.html">Expériences &amp; Diplômes</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <header class="hero">
+        <p class="eyebrow">BTS SIO · option SISR · session 2027</p>
+        <h1>Mon parcours de professionnalisation</h1>
+        <p class="hero-sub">Lauryn Hecque--Nascimento · 2e année en alternance · Studi &amp; Hartwood</p>
+        <div class="hero-actions">
+            <!-- À DÉCOMMENTER quand le fichier Tableau-synthese-E5.pdf sera dans ton dépôt :
+            <a class="btn" href="Tableau-synthese-E5.pdf" target="_blank" rel="noopener">Tableau de synthèse (PDF)</a>
+            -->
+            <a class="btn" href="#synthese">Voir le tableau de synthèse</a>
+            <a class="btn btn-outline" href="CV-Lauryn-HECQUE--NASCIMENTO-BTS.pdf" target="_blank" rel="noopener">Mon CV</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/lauryn-hecque-nascimento" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </header>
+
+    <!-- ========== 1. PARCOURS ========== -->
+    <section id="parcours">
+        <h3>Mon parcours</h3>
+        <p>
+            Étudiante en BTS SIO option SISR, je me spécialise en cybersécurité défensive (Blue Team)
+            et en administration des systèmes et des réseaux. Mon parcours alterne formation, stage et
+            alternance : chaque étape m'a permis de passer des notions vues en cours à des missions
+            concrètes sur un vrai système d'information.
+        </p>
+        <!-- À COMPLÉTER : 2 ou 3 phrases sur ce que tu as appris et sur ce que tu vises -->
+
+        <ol class="timeline">
+            <li>
+                <span class="date">2025 – 2026</span>
+                <span class="title">1re année de BTS SIO option SISR</span>
+                <span class="place">Ingetis, Paris</span>
+            </li>
+            <li>
+                <span class="date">Du 29/06/26 au 31/07/26</span>
+                <span class="title">Stage de technicienne informatique</span>
+                <span class="place">Centre Net Copie, Paris · support et résolution d'incidents, préparation et maintenance de postes, accompagnement des utilisateurs</span>
+            </li>
+            <li>
+                <span class="date">Depuis le 01/09/26</span>
+                <span class="title">2e année de BTS SIO option SISR en alternance</span>
+                <span class="place">Studi (formation) · Hartwood, Paris (entreprise) · administratrice réseaux, systèmes et sécurité</span>
+            </li>
+        </ol>
+    </section>
+
+    <!-- ========== 2. CONTEXTE DE L'ALTERNANCE ========== -->
+    <section id="entreprise">
+        <h3>Mon alternance chez Hartwood</h3>
+        <p>
+            Au sein du Support IT de Hartwood, j'interviens sur un environnement Microsoft cloud :
+            identités, postes de travail et services Microsoft 365. Depuis septembre 2026, j'ai traité
+            65 tickets dans l'outil de support SWIPE et participé à deux projets de renouvellement de postes.
+            <!-- À COMPLÉTER sans information confidentielle : secteur d'activité, taille de l'entreprise, organisation du service -->
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h4>Support utilisateurs</h4>
+                <p>Qualification, suivi et résolution des demandes et incidents dans SWIPE, avec un délai médian de 2 jours.</p>
+            </div>
+            <div class="card">
+                <h4>Identités et accès</h4>
+                <p>Comptes, mots de passe, MFA et journaux de connexion dans Microsoft Entra ID, accès aux applications via MyApps.</p>
+            </div>
+            <div class="card">
+                <h4>Postes de travail</h4>
+                <p>Préparation avec Windows Autopilot et Intune, mises à jour Dell Command | Update, effacement à distance, droits admin temporaires avec Windows LAPS.</p>
+            </div>
+            <div class="card">
+                <h4>Microsoft 365</h4>
+                <p>Exchange Online, SharePoint et OneDrive : redirections de messagerie, accès des invités, partage externe.</p>
+            </div>
+        </div>
+        <p class="note">Les procédures et captures liées à l'entreprise sont anonymisées.</p>
+        <!-- Ne garde cette phrase que si c'est vrai : aucune donnée interne (noms, IP, tenant) dans tes documents -->
+    </section>
+
+    <!-- ========== 3. TABLEAU DE SYNTHÈSE ========== -->
+    <section id="synthese">
+        <h3>Tableau de synthèse</h3>
+        <p>
+            Chaque réalisation est rattachée aux compétences du bloc 1 « Support et mise à disposition
+            de services informatiques ». Le tableau officiel au format PDF reprend les mêmes informations.
+        </p>
+
+        <div class="table-wrap">
+            <table class="synthese">
+                <thead>
+                    <tr>
+                        <th scope="col">Réalisation</th>
+                        <th scope="col">Période</th>
+                        <th scope="col" class="comp" title="Gérer le patrimoine informatique">Patrimoine</th>
+                        <th scope="col" class="comp" title="Répondre aux incidents et aux demandes d'assistance et d'évolution">Incidents &amp; demandes</th>
+                        <th scope="col" class="comp" title="Développer la présence en ligne de l'organisation">Présence en ligne</th>
+                        <th scope="col" class="comp" title="Travailler en mode projet">Mode projet</th>
+                        <th scope="col" class="comp" title="Mettre à disposition des utilisateurs un service informatique">Mise à dispo. d'un service</th>
+                        <th scope="col" class="comp" title="Organiser son développement professionnel">Dév. pro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="group-row"><th colspan="8" scope="rowgroup">Réalisations en cours de formation</th></tr>
+                    <tr>
+                        <td><strong>Mini-SOC Wazuh</strong> (projet personnel en binôme)</td>
+                        <td>23/09/26</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Haute disponibilité HSRP</strong> (projet personnel en binôme)</td>
+                        <td>06/07/26</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Création de mon portfolio web</strong></td>
+                        <td>Depuis le 02/05/26</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                    </tr>
+
+                    <tr class="group-row"><th colspan="8" scope="rowgroup">Réalisations en milieu professionnel · 1re année</th></tr>
+                    <tr>
+                        <td><strong>Support et résolution d'incidents</strong> (stage Centre Net Copie)</td>
+                        <td>Du 29/06/26 au 31/07/26</td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                    </tr>
+
+                    <tr class="group-row"><th colspan="8" scope="rowgroup">Réalisations en milieu professionnel · 2e année</th></tr>
+                    <tr>
+                        <td><strong>Support utilisateurs SWIPE</strong> (65 tickets)</td>
+                        <td>Depuis le 01/09/26</td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comptes, accès et MFA</strong> (Entra ID)</td>
+                        <td>Depuis le 01/09/26</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Préparation des postes</strong> (Autopilot, Intune)</td>
+                        <td>Depuis le 01/09/26</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Projet « Swap PC Capten »</strong></td>
+                        <td>Du 17/09/26 au 21/10/26</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reconditionnement de 18 PC</strong> (wipe Intune)</td>
+                        <td>Du 20/10/26 au 01/12/26</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Droits admin et logiciels</strong> (Windows LAPS, PDQ)</td>
+                        <td>Depuis le 01/09/26</td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check"></td>
+                        <td class="check" aria-label="oui">✓</td>
+                        <td class="check"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">Nombre de réalisations par compétence</td>
+                        <td class="check">5</td>
+                        <td class="check">3</td>
+                        <td class="check">1</td>
+                        <td class="check">2</td>
+                        <td class="check">5</td>
+                        <td class="check">1</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <p class="note">Survole l'intitulé d'une colonne pour voir le nom complet de la compétence.</p>
+    </section>
+
+    <!-- ========== 4. RÉALISATIONS ========== -->
+    <section id="realisations">
+        <h3>Mes réalisations</h3>
+
+        <p class="group-title">En cours de formation</p>
+        <div class="grid">
+            <article class="card">
+                <span class="badge">Projet personnel · en binôme</span>
+                <h4>Déploiement d'un mini-SOC Wazuh</h4>
+                <p class="period">23/09/26</p>
+                <p>
+                    Supervision, détection d'intrusions et réponse active sur un parc Windows 11 et Debian,
+                    virtualisé sous VMware Workstation, pour une PME fictive de 40 collaborateurs.
+                </p>
+                <ul>
+                    <li><strong>Ma contribution :</strong> <!-- À COMPLÉTER : ce que TU as fait dans le binôme --></li>
+                </ul>
+                <div class="comp-badges">
+                    <span class="badge">Travailler en mode projet</span>
+                    <span class="badge">Mettre à disposition un service</span>
+                </div>
+                <div class="card-links">
+                    <a class="project-link" href="projet-soc-wazuh.html">Compte rendu →</a>
+                    <a class="project-link" href="Rapport_Mini-SOC_BlueScop%20(1).pdf" target="_blank" rel="noopener">Rapport PDF →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Projet personnel · en binôme</span>
+                <h4>Haute disponibilité de la passerelle (HSRP)</h4>
+                <p class="period">06/07/26</p>
+                <p>
+                    Suppression du point de défaillance unique de la passerelle du VLAN 10 avec deux routeurs
+                    en HSRP, et script Python de test de la bascule.
+                </p>
+                <ul>
+                    <li><strong>Ma contribution :</strong> <!-- À COMPLÉTER : ce que TU as fait dans le binôme --></li>
+                </ul>
+                <div class="comp-badges">
+                    <span class="badge">Gérer le patrimoine informatique</span>
+                </div>
+                <div class="card-links">
+                    <a class="project-link" href="projet-hsrp.html">Compte rendu →</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Formation</span>
+                <h4>Création de mon portfolio web</h4>
+                <p class="period">Depuis le 02/05/26</p>
+                <p>
+                    Conception et mise en ligne de ce site sur GitHub Pages pour présenter mon parcours,
+                    mes réalisations et ma veille.
+                    <!-- Ajoute « avec mentions légales » quand la page existera -->
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Développer la présence en ligne</span>
+                    <span class="badge">Organiser son développement pro</span>
+                </div>
+                <div class="card-links">
+                    <a class="project-link" href="https://github.com/lauryn-bot/zerodayghost" target="_blank" rel="noopener">Dépôt GitHub →</a>
+                    <!-- À DÉCOMMENTER quand la page existera :
+                    <a class="project-link" href="mentions-legales.html">Mentions légales →</a>
+                    -->
+                </div>
+            </article>
+        </div>
+
+        <p class="group-title">En milieu professionnel · 1re année</p>
+        <div class="grid">
+            <article class="card">
+                <span class="badge">Stage · Centre Net Copie</span>
+                <h4>Support et résolution d'incidents</h4>
+                <p class="period">Du 29/06/26 au 31/07/26</p>
+                <p>
+                    Prise en charge des demandes des utilisateurs, diagnostic et résolution d'incidents,
+                    préparation et maintenance de postes de travail.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Répondre aux incidents et aux demandes</span>
+                    <span class="badge">Mettre à disposition un service</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers la page détaillée et les fiches d'intervention anonymisées -->
+                </div>
+            </article>
+        </div>
+
+        <p class="group-title">En milieu professionnel · 2e année</p>
+        <div class="grid">
+            <article class="card">
+                <span class="badge">Alternance · Hartwood</span>
+                <h4>Support utilisateurs dans SWIPE</h4>
+                <p class="period">Depuis le 01/09/26</p>
+                <p>
+                    65 tickets traités : préparation de postes, comptes et accès, matériel et téléphonie,
+                    pannes, messagerie, SharePoint et impression. Délai médian de résolution : 2 jours.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Répondre aux incidents et aux demandes</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers le bilan d'alternance anonymisé ou des exemples de tickets -->
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Alternance · Hartwood</span>
+                <h4>Comptes, accès et MFA dans Entra ID</h4>
+                <p class="period">Depuis le 01/09/26</p>
+                <p>
+                    Réinitialisation des mots de passe et de la MFA, diagnostic par les journaux de connexion,
+                    accès aux applications via MyApps, suivi de la création automatique des comptes et licences Microsoft 365.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Gérer le patrimoine informatique</span>
+                    <span class="badge">Répondre aux incidents et aux demandes</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers la procédure anonymisée -->
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Alternance · Hartwood</span>
+                <h4>Préparation et remise des postes</h4>
+                <p class="period">Depuis le 01/09/26</p>
+                <p>
+                    Choix du matériel selon le besoin, inscription Windows Autopilot et Intune, mises à jour
+                    avec Dell Command | Update, contrôle puis remise ou expédition au collaborateur.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Mettre à disposition un service</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers la procédure de préparation anonymisée -->
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Alternance · projet</span>
+                <h4>Projet « Swap PC Capten »</h4>
+                <p class="period">Du 17/09/26 au 21/10/26</p>
+                <p>
+                    Renouvellement des postes d'une entité : suivi de 16 postes dans le plan de migration,
+                    11 PC préparés et expédiés aux collaborateurs.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Travailler en mode projet</span>
+                    <span class="badge">Gérer le patrimoine informatique</span>
+                    <span class="badge">Mettre à disposition un service</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers le fichier de suivi anonymisé -->
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Alternance · projet</span>
+                <h4>Reconditionnement de 18 PC</h4>
+                <p class="period">Du 20/10/26 au 01/12/26</p>
+                <p>
+                    Inventaire de 18 PC, effacement à distance avec Intune puis préprovisionnement Autopilot,
+                    et rédaction d'un document « PC WIPE » partagé avec l'équipe.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Gérer le patrimoine informatique</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers l'inventaire et le document PC WIPE anonymisés -->
+                </div>
+            </article>
+
+            <article class="card">
+                <span class="badge">Alternance · Hartwood</span>
+                <h4>Droits administrateur et logiciels</h4>
+                <p class="period">Depuis le 01/09/26</p>
+                <p>
+                    Qualification du besoin, droits administrateur temporaires avec Windows LAPS ou
+                    déploiement centralisé avec PDQ, accompagnement des installations.
+                </p>
+                <div class="comp-badges">
+                    <span class="badge">Gérer le patrimoine informatique</span>
+                    <span class="badge">Mettre à disposition un service</span>
+                </div>
+                <div class="card-links">
+                    <!-- À AJOUTER : lien vers la procédure anonymisée -->
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========== 5. ÉPREUVE E6 (à activer quand les 2 réalisations seront choisies) ==========
+    <section id="e6">
+        <h3>Épreuve E6 · Administration des systèmes et des réseaux</h3>
+        <p>Les deux réalisations présentées à l'épreuve E6, avec leur fiche descriptive et l'accès aux productions.</p>
+        <div class="grid">
+            <article class="card">
+                <span class="badge">Réalisation 1</span>
+                <h4>Titre</h4>
+                <p class="period">Période</p>
+                <p>Description courte.</p>
+                <div class="card-links">
+                    <a class="project-link" href="E6-fiche-1.pdf" target="_blank" rel="noopener">Fiche descriptive (PDF) →</a>
+                    <a class="project-link" href="#">Productions (configs, schémas, scripts) →</a>
+                </div>
+            </article>
+            <article class="card">
+                <span class="badge">Réalisation 2</span>
+                <h4>Titre</h4>
+                <p class="period">Période</p>
+                <p>Description courte.</p>
+                <div class="card-links">
+                    <a class="project-link" href="E6-fiche-2.pdf" target="_blank" rel="noopener">Fiche descriptive (PDF) →</a>
+                    <a class="project-link" href="#">Productions (configs, schémas, scripts) →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+    -->
+
+    <!-- ========== 6. VEILLE ========== -->
+    <section id="veille">
+        <h3>Veille technologique</h3>
+        <p>
+            <strong>Sujet :</strong> la Cyber Threat Intelligence (CTI), pour suivre au quotidien
+            l'évolution des menaces et des vulnérabilités exploitées.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <h4>Sources</h4>
+                <ul>
+                    <li><a class="project-link" href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR (ANSSI)</a> : bulletins d'alerte, suivi quotidien</li>
+                    <li><a class="project-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Catalogue KEV de la CISA</a> : vulnérabilités exploitées</li>
+                    <li><a class="project-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a> : nouvelles techniques d'attaque</li>
+                    <li><a class="project-link" href="https://nvd.nist.gov/" target="_blank" rel="noopener">NIST NVD</a> : détail des CVE</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Méthode</h4>
+                <ul>
+                    <li>Flux RSS centralisés dans Feedly (BleepingComputer, The Hacker News, ZATAZ)</li>
+                    <li>Podcasts : NoLimitSecu, Darknet Diaries</li>
+                    <li>Échanges communautaires : Root-Me, Discord, LinkedIn</li>
+                </ul>
+                <div class="card-links">
+                    <a class="project-link" href="outils-veille.html">Ma boîte à outils →</a>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Mes dernières synthèses</h4>
+                <p>Une synthèse datée par mois.</p>
+                <!-- À COMPLÉTER : remplace la ligne ci-dessus par tes synthèses, sur ce modèle :
+                <ul>
+                    <li><strong>01/12/26</strong> · Titre de la synthèse · <a class="project-link" href="veille-2026-12.html">Lire →</a></li>
+                </ul>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 7. DÉVELOPPEMENT PROFESSIONNEL ========== -->
+    <section id="developpement">
+        <h3>Développement professionnel</h3>
+        <div class="grid">
+            <div class="card">
+                <h4>Identité professionnelle</h4>
+                <p>Profil LinkedIn tenu à jour avec mes projets, certifications et résultats.</p>
+                <div class="card-links">
+                    <a class="project-link" href="https://www.linkedin.com/in/lauryn-hecque-nascimento" target="_blank" rel="noopener">Mon profil LinkedIn →</a>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Certifications et compétitions</h4>
+                <ul>
+                    <li>Microsoft AZ-900, MS-900, SC-900</li>
+                    <li>Coursera : Cryptography I (Stanford), Applied Cryptography, Hardware Security</li>
+                    <li>CTF : Opération Icare &amp; AEGIS, Deep Threats, Perce le front numérique v2</li>
+                    <li>TryHackMe : top 5 %</li>
+                </ul>
+                <div class="card-links">
+                    <a class="project-link" href="competences-certif.html">Toutes mes certifications →</a>
+                    <a class="project-link" href="writeups.html">Mes write-ups →</a>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Projet professionnel</h4>
+                <ul>
+                    <li><strong>Poursuite d'études :</strong> Bachelor <!-- À COMPLÉTER : spécialité et écoles visées --></li>
+                    <li><strong>Projet :</strong> mini-entreprise d'audit d'exposition externe et de durcissement (EASM, Blue Team)</li>
+                    <li><strong>Besoins de formation :</strong> <!-- À COMPLÉTER : certifications ou compétences que tu veux acquérir --></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Lauryn Hecque--Nascimento · Tous droits réservés</p>
+    </footer>
+
+    <button id="backToTop" aria-label="Revenir en haut de la page">↑</button>
+
+    <script>
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
