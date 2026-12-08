@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- BALISES SEO & OPEN GRAPH -->
     <title>Glossaire du Renseignement | Lauryn Hecque--Nascimento</title>
     <meta name="description" content="Les 20 disciplines du renseignement (INTs) appliquées à la cybersécurité et à la Threat Intelligence.">
     <meta property="og:title" content="Glossaire OSINT & CTI | Lauryn H-N">
     <meta property="og:description" content="Découvrez les 20 grandes familles de collecte de renseignement (OSINT, DARKINT, DATINT, SIGINT...).">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -61,7 +63,7 @@
             top: 20px;
             z-index: 1000;
             box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2); 
+            border: 1px solid rgba(56, 189, 248, 0.2);
             flex-wrap: wrap;
             width: fit-content;
             margin: 20px auto 0 auto;
@@ -89,15 +91,15 @@
         .subtitle { color: var(--text-dim); font-size: 1.1rem; margin-bottom: 50px; max-width: 800px; }
 
         /* --- GRILLES & CARTES --- */
-        .grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
-            gap: 25px; 
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
             margin-bottom: 60px;
         }
 
-        .card { 
-            background: rgba(15, 23, 42, 0.85); padding: 30px; border-radius: 6px; 
+        .card {
+            background: rgba(15, 23, 42, 0.85); padding: 30px; border-radius: 6px;
             border: 1px solid var(--accent-card-border); transition: all 0.3s ease; backdrop-filter: blur(5px);
             display: flex; flex-direction: column;
         }
@@ -109,11 +111,11 @@
             border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;
         }
 
-        .card-acronym { 
-            font-size: 1.8rem; font-weight: 900; color: var(--secondary); letter-spacing: 1px; 
-            flex-shrink: 0; 
+        .card-acronym {
+            font-size: 1.8rem; font-weight: 900; color: var(--secondary); letter-spacing: 1px;
+            flex-shrink: 0;
         }
-        
+
         .card-title { font-size: 1.1rem; color: #fff; font-weight: 600; margin: 0; line-height: 1.2; word-wrap: break-word; }
         p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; flex-grow: 1; margin-bottom: 0; }
 
@@ -126,8 +128,8 @@
 
         /* --- BOUTON RETOUR EN HAUT --- */
         #backToTop {
-            display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99; font-size: 1.2rem; font-weight: bold; 
-            border: none; background-color: var(--secondary); color: var(--primary); cursor: pointer; padding: 12px 18px; 
+            display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99; font-size: 1.2rem; font-weight: bold;
+            border: none; background-color: var(--secondary); color: var(--primary); cursor: pointer; padding: 12px 18px;
             border-radius: 50px; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); transition: all 0.3s ease;
         }
         #backToTop:hover { background-color: #fff; transform: translateY(-3px); }
@@ -135,6 +137,8 @@
         /* --- FOOTER --- */
         footer { background-color: var(--bg-card); text-align: center; padding: 20px; border-top: 1px solid rgba(56, 189, 248, 0.1); margin-top: auto; }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
@@ -154,6 +158,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -168,7 +173,7 @@
         <p class="subtitle">Dans le domaine de la Cyber Threat Intelligence (CTI), la collecte d'informations s'appuie sur la doctrine militaire et stratégique. Voici les 20 familles de collecte (INTs) et leur application en cybersécurité.</p>
 
         <div class="grid">
-            
+
             <!-- 1. OSINT -->
             <div class="card">
                 <div class="card-header">
@@ -448,7 +453,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <script>
@@ -472,7 +477,7 @@
 
         const backToTopBtn = document.getElementById("backToTop");
         window.addEventListener("scroll", () => {
-            if (window.scrollY > 300) { backToTopBtn.style.display = "block"; } 
+            if (window.scrollY > 300) { backToTopBtn.style.display = "block"; }
             else { backToTopBtn.style.display = "none"; }
         });
         backToTopBtn.addEventListener("click", () => {

@@ -10,7 +10,9 @@
     <meta property="og:title" content="Lauryn Hecque--Nascimento | Portfolio Cyber">
     <meta property="og:description" content="Découvrez mes projets, certifications et compétences en cybersécurité défensive (Blue Team) et OSINT.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <style>
         /* SÉCURITÉ ANTI-DÉBORDEMENT POUR TOUT LE SITE */
@@ -278,6 +280,19 @@
             color: var(--text-dim);
         }
 
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
+
+        /* --- NOTE SOUS LE FORMULAIRE --- */
+        .form-note {
+            margin: 15px 0 0 0;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .form-note a { color: var(--secondary); }
+
         /* ======================================================== */
         /* --- CORRECTION POUR LES TÉLÉPHONES (RESPONSIVE) --- */
         /* ======================================================== */
@@ -336,6 +351,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -366,7 +382,7 @@
                     <div class="icon">🛡️</div>
                     <div class="info-text">
                         <h4>Email Privé (Proton)</h4>
-                        <p>hecquelauryn@proton.me <br><span style="font-size: 0.8rem; color: #3e9b85;">→ Communication chiffrée E2EE</span></p>
+                        <p>hecquelauryn@proton.me <br><span style="font-size: 0.8rem; color: #3e9b85;">→ Stockage chiffré (zero-access) · E2EE entre comptes Proton</span></p>
                     </div>
                 </a>
 
@@ -420,6 +436,7 @@
                     </div>
 
                     <button type="submit" class="submit-btn">Initier la connexion 🚀</button>
+                    <p class="form-note">Le formulaire ouvre votre messagerie : aucune donnée n'est stockée sur ce site. <a href="mentions-legales.html">En savoir plus</a></p>
                 </form>
             </div>
 
@@ -430,7 +447,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- Script pour le bouton "Retour en haut" -->
