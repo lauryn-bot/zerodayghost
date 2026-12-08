@@ -10,7 +10,9 @@
     <meta property="og:title" content="Lauryn Hecque--Nascimento | Portfolio Cyber">
     <meta property="og:description" content="Découvrez mes projets, certifications et compétences en cybersécurité défensive (Blue Team) et OSINT.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <style>
         /* SÉCURITÉ ANTI-DÉBORDEMENT POUR TOUT LE SITE */
@@ -206,6 +208,56 @@
             text-decoration: underline;
         }
 
+        /* --- SYNTHÈSES DE VEILLE --- */
+        .synthese-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--accent-card-border);
+            margin-bottom: 25px;
+        }
+
+        .synthese-meta {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 4px 12px;
+            background: var(--accent-badge);
+            color: var(--secondary);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .synthese-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .synthese-card .veille-list em {
+            color: var(--text-main);
+            font-style: normal;
+        }
+
+        .takeaway {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-left: 3px solid var(--secondary);
+            background: rgba(56, 189, 248, 0.05);
+            border-radius: 4px;
+        }
+
+        .takeaway h5 {
+            margin: 0 0 10px 0;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .synthese-sources {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
         /* --- BOUTON RETOUR EN HAUT --- */
         #backToTop {
             display: none; 
@@ -247,6 +299,9 @@
             font-size: 0.9rem;
             color: var(--text-dim);
         }
+
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
         /* ======================================================== */
         /* --- CORRECTION POUR LES TÉLÉPHONES (RESPONSIVE) --- */
@@ -292,6 +347,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -408,11 +464,92 @@
         </div>
     </section>
 
+    <section id="syntheses" style="padding-top: 0;">
+        <h3>Mes synthèses de veille</h3>
+        <p class="subtitle">Chaque mois, je retiens les menaces les plus marquantes signalées par le CERT-FR et le catalogue KEV de la CISA, et je note ce qu'elles impliquent pour un système d'information comme celui de mon entreprise.</p>
+
+        <!-- MODÈLE POUR LE MOIS SUIVANT : copie ce bloc au-dessus du précédent
+        <article class="synthese-card">
+            <span class="synthese-meta">Mois 2026 · publiée le JJ/MM/AA</span>
+            <h4>Titre de la synthèse</h4>
+            <ul class="veille-list">
+                <li><strong>Produit (CVE) :</strong> ce qui se passe, et ce que ça implique.</li>
+            </ul>
+            <div class="takeaway">
+                <h5>Ce que j'en retiens</h5>
+                <ul class="veille-list">
+                    <li>…</li>
+                </ul>
+            </div>
+            <p class="synthese-sources">Sources : …</p>
+        </article>
+        -->
+
+        <article class="synthese-card">
+            <span class="synthese-meta">Décembre 2026 · du 1er au 8 décembre · publiée le 08/12/26 (mois en cours)</span>
+            <h4>Messagerie, cloud et sauvegardes dans le viseur</h4>
+            <ul class="veille-list">
+                <li><strong>Microsoft Exchange Server sur site (CVE-2026-145693) :</strong> un attaquant non authentifié peut piéger un courriel qui exécute du code (XSS) quand la victime l'ouvre dans Outlook Web Access. Microsoft confirme l'exploitation mais n'a pas encore de correctif. Le service de contournement d'urgence d'Exchange s'applique automatiquement, et le script HealthChecker permet de vérifier qu'il est actif. Exchange 2016 et 2019, qui ne sont plus supportés, sont considérés comme vulnérables. Exchange Online n'est pas cité parmi les produits touchés.</li>
+                <li><strong>Microsoft Azure API Management, offre Classic (CVE-2026-139934) :</strong> faille notée 9,8 qui permet d'exécuter des opérations d'administration sans authentification. Elle a été ajoutée au catalogue KEV le 04/12, après avoir servi contre des entreprises de l'énergie en Norvège. Microsoft a corrigé le service, mais les secrets volés avant la correction restent valides.</li>
+                <li><strong>Acronis Backup pour cPanel (CVE-2026-87887) :</strong> faille d'autorisation ajoutée au catalogue KEV le 03/12. Les outils de sauvegarde sont des cibles, car ils donnent accès à toutes les données.</li>
+                <li><strong>Mitel MiCollab (suite de novembre) :</strong> le CERT-FR a publié une alerte officielle le 02/12, toujours en cours.</li>
+            </ul>
+            <div class="takeaway">
+                <h5>Ce que j'en retiens</h5>
+                <ul class="veille-list">
+                    <li><strong>Un correctif ne suffit pas toujours :</strong> si des secrets ont pu être volés, il faut aussi les renouveler (clés, mots de passe, jetons).</li>
+                    <li><strong>Vérifier plutôt que supposer :</strong> une mesure automatique, comme le contournement d'urgence d'Exchange, se contrôle avec l'outil de l'éditeur.</li>
+                    <li><strong>Une version qui n'est plus supportée reste vulnérable :</strong> le suivi du cycle de vie des logiciels fait partie de la sécurité.</li>
+                    <li><strong>Protéger la sauvegarde elle-même :</strong> c'est le dernier recours en cas d'attaque, donc une cible prioritaire.</li>
+                    <li><strong>À compléter en fin de mois :</strong> le Patch Tuesday de Microsoft tombe le 8 décembre.</li>
+                </ul>
+            </div>
+            <p class="synthese-sources">
+                Sources :
+                <a class="source-link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/" target="_blank" rel="noopener">CERT-FR, alerte Exchange</a> ·
+                <a class="source-link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/" target="_blank" rel="noopener">CERT-FR, alerte Mitel</a> ·
+                <a class="source-link" href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener">CISA, ajout au catalogue KEV du 03/12</a> ·
+                <a class="source-link" href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">The Hacker News, Azure API Management</a> ·
+                <a class="source-link" href="https://zerohour.day/story/7e6c696ae28de8e05b674a330ab95efeaedd13ef" target="_blank" rel="noopener">ZeroHour, secrets volés</a>
+            </p>
+        </article>
+
+        <article class="synthese-card">
+            <span class="synthese-meta">Novembre 2026 · publiée le 08/12/26</span>
+            <h4>Des failles exploitées au cœur des outils d'infrastructure</h4>
+            <ul class="veille-list">
+                <li><strong>Microsoft Office / Outlook (CVE-2026-124194) :</strong> faille corrigée le 10/11 et déjà exploitée par des attaquants. Son score CVSS n'est que de 6,5, mais elle est exploitée : elle passe donc avant des failles mieux notées.</li>
+                <li><strong>VMware vCenter (CVE-2026-123890) :</strong> faille notée 9,8, publiée le 19/11 et signalée comme exploitée. Les consoles d'administration de la virtualisation sont des cibles de choix : elles ne doivent jamais être exposées sur Internet.</li>
+                <li><strong>F5 NGINX (CVE-2026-123633 et CVE-2026-123007) :</strong> exécution de code à distance sans authentification via HTTP/2, avec une preuve de concept publique pour la seconde. En attendant le correctif, le CERT-FR recommandait de désactiver HTTP/2.</li>
+                <li><strong>OpenJDK / Oracle Java SE (CVE-2026-114938, « java4shell ») :</strong> faille du décodeur Base64 qui permet une exécution de code à distance sur certains processeurs x86-64.</li>
+                <li><strong>Mitel MiCollab :</strong> la CISA a ajouté cinq failles de ce produit à son catalogue KEV le 25/11, et le CERT-FR a connaissance de compromissions.</li>
+            </ul>
+            <div class="takeaway">
+                <h5>Ce que j'en retiens</h5>
+                <ul class="veille-list">
+                    <li><strong>Prioriser selon l'exploitation, pas seulement le score :</strong> une faille exploitée (catalogue KEV, mention « Exploitée » du CERT-FR) se corrige en premier.</li>
+                    <li><strong>Un contournement en attendant le correctif :</strong> désactiver une fonction, comme HTTP/2 pour NGINX, réduit le risque sans attendre la mise à jour.</li>
+                    <li><strong>Une alerte clôturée n'est pas une menace terminée :</strong> le CERT-FR le rappelle à la clôture de ses alertes, seule la mise à jour protège.</li>
+                    <li><strong>Pour mon poste :</strong> sur un parc géré avec Intune, vérifier que les mises à jour de Microsoft 365 Apps sont bien déployées sur tous les postes.</li>
+                </ul>
+            </div>
+            <p class="synthese-sources">
+                Sources :
+                <a class="source-link" href="https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-048/" target="_blank" rel="noopener">CERT-FR, bulletin d'actualité semaine 46</a> ·
+                <a class="source-link" href="https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-049/" target="_blank" rel="noopener">CERT-FR, bulletin d'actualité semaine 47</a> ·
+                <a class="source-link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/" target="_blank" rel="noopener">alerte NGINX</a> ·
+                <a class="source-link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/" target="_blank" rel="noopener">alerte Java SE</a> ·
+                <a class="source-link" href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/" target="_blank" rel="noopener">alerte Mitel</a> ·
+                <a class="source-link" href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA, ajouts au catalogue KEV du 25/11</a>
+            </p>
+        </article>
+    </section>
+
     <!-- Bouton pour remonter en haut de la page -->
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- Script pour le bouton "Retour en haut" -->

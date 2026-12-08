@@ -10,7 +10,9 @@
     <meta property="og:title" content="Lauryn Hecque--Nascimento | Portfolio Cyber">
     <meta property="og:description" content="Découvrez mes projets, certifications et compétences en cybersécurité défensive (Blue Team) et OSINT.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <style>
         /* SÉCURITÉ ANTI-DÉBORDEMENT POUR TOUT LE SITE */
@@ -228,6 +230,9 @@
             color: var(--text-dim);
         }
 
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
+
         /* ======================================================== */
         /* --- CORRECTION POUR LES TÉLÉPHONES (RESPONSIVE) --- */
         /* ======================================================== */
@@ -281,6 +286,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -329,19 +335,24 @@
         <h3>Expériences Professionnelles & Bénévolat</h3>
 
         <div class="timeline-card">
-            <span class="date">2026 - 2027 (En cours)</span>
-            <h4 class="title">ALTERNANCE - Administrateur réseaux, systèmes et sécurité</h4>
-            <p class="location">Hartwood, Paris</p>
+            <span class="date">Depuis le 01/09/26 (en cours, jusqu'au 14/08/27)</span>
+            <h4 class="title">ALTERNANCE - Administratrice réseaux, systèmes et sécurité</h4>
+            <p class="location">Hartwood, Paris · Contrat d'apprentissage · Équipe Support IT</p>
             <ul>
-                <li><strong>Identité & Accès (IAM) :</strong> Provisioning et sécurisation des identités via Microsoft Entra ID.</li>
+                <li><strong>Support utilisateurs :</strong> 65 tickets traités dans l'outil SWIPE depuis septembre 2026, avec un délai médian de résolution de 2 jours.</li>
+                <li><strong>Identité & Accès (IAM) :</strong> Comptes, mots de passe et MFA dans Microsoft Entra ID, diagnostic par les journaux de connexion, accès aux applications via MyApps.</li>
+                <li><strong>Postes de travail :</strong> Préparation avec Windows Autopilot et Intune, mises à jour Dell Command | Update, effacement à distance, droits admin temporaires avec Windows LAPS, déploiement de logiciels avec PDQ.</li>
+                <li><strong>Microsoft 365 :</strong> Exchange Online, SharePoint et OneDrive (redirections, accès des invités, partage externe).</li>
+                <li><strong>Projets :</strong> Renouvellement des postes d'une filiale (11 PC préparés et expédiés) et reconditionnement de 18 PC.</li>
+                <!-- Ligne retirée car absente de ton bilan d'alternance. Remets-la seulement si tu le fais vraiment :
                 <li><strong>Sécurisation des terminaux :</strong> Administration de Microsoft Intune (déploiement de profils de configuration et de conformité).</li>
-                <li><strong>Infrastructure Cloud :</strong> Gestion des services Microsoft 365 (Exchange Online, Azure) et maintenance hardware.</li>
+                -->
             </ul>
         </div>
 
         <div class="timeline-card">
-            <span class="date">2026</span>
-            <h4 class="title">STAGE - Technicien Informatique</h4>
+            <span class="date">Du 29/06/26 au 31/07/26</span>
+            <h4 class="title">STAGE - Technicienne Informatique</h4>
             <p class="location">Centre Net Copie, Paris</p>
             <ul>
                 <li><strong>Support IT & Résolution d'incidents :</strong> Diagnostic et dépannage matériel/logiciel pour assurer la continuité de service.</li>
@@ -405,7 +416,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- Script pour le bouton "Retour en haut" -->

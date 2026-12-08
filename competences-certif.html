@@ -10,7 +10,9 @@
     <meta property="og:title" content="Lauryn Hecque--Nascimento | Portfolio Cyber">
     <meta property="og:description" content="Découvrez mes projets, certifications et compétences en cybersécurité défensive (Blue Team) et OSINT.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- Remets une balise og:image quand tu auras une vraie image d'aperçu :
+    <meta property="og:image" content="...">
+    -->
 
     <style>
         /* SÉCURITÉ ANTI-DÉBORDEMENT POUR TOUT LE SITE */
@@ -213,6 +215,19 @@
 
         strong { color: var(--secondary); }
 
+        /* --- DATE D'OBTENTION --- */
+        .cert-date {
+            display: inline-block;
+            margin-left: 4px;
+            padding: 1px 8px;
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--text-main);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         /* --- BOUTON RETOUR EN HAUT --- */
         #backToTop {
             display: none; 
@@ -255,6 +270,9 @@
             color: var(--text-dim);
         }
 
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
+
         /* ======================================================== */
         /* --- CORRECTION POUR LES TÉLÉPHONES (RESPONSIVE) --- */
         /* ======================================================== */
@@ -291,6 +309,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -383,7 +402,7 @@
             <div class="card">
                 <h4>28e Régiment de Transmission d'Issoire</h4>
                 <ul>
-                    <li><strong>PMT(Préparation Militaire de Terre)</strong> : Initiation à la vie militaire, cohésion et travail en équipe, tir, secourisme, topographie, etc. </li>
+                    <li><strong>PMT (Préparation Militaire de Terre)</strong> <span class="cert-date">du 25/10/26 au 30/10/26</span> : Initiation à la vie militaire, cohésion et travail en équipe, tir, secourisme, topographie, etc. </li>
                 </ul>
                 <br>
                 <a href="CertificationPMT.pdf" target="_blank" class="diploma-link">→ Voir le certificat (PDF)</a>
@@ -391,7 +410,7 @@
             <div class="card">
                 <h4>Security Blue Team (CENTRI)</h4>
                 <ul>
-                    <li><strong>Introduction to OSINT</strong> : Validée en septembre 2026 (ID : 470947477). Maîtrise de la collecte d'informations en sources ouvertes, des outils d'investigation et des techniques d'analyse. Compréhension de l'exploitation des données OSINT du point de vue de la défense (Blue Team), des attaquants et de l'impact sur la sécurité des entreprises.</li>
+                    <li><strong>Introduction to OSINT</strong> <span class="cert-date">21/09/26</span> : Validée (ID : 470947477). Maîtrise de la collecte d'informations en sources ouvertes, des outils d'investigation et des techniques d'analyse. Compréhension de l'exploitation des données OSINT du point de vue de la défense (Blue Team), des attaquants et de l'impact sur la sécurité des entreprises.</li>
                 </ul>
                 <br>
                 <a href="IntroToOSINT_BlueTeam_Certif.pdf" target="_blank" class="diploma-link">→ Voir le certificat (PDF)</a>
@@ -399,15 +418,15 @@
             <div class="card">
                 <h4>University of London</h4>
                 <ul>
-                    <li><strong>Mathematics for Computer Science</strong> : Validée avec 88,75 % de moyenne. Maîtrise de l'arithmétique binaire et des bases de numération (décimale, octale, hexadécimale), de l'analyse des séquences (suites arithmétiques et géométriques), et des démonstrations par récurrence (induction). Ces fondations théoriques renforcent l'analyse algorithmique et l'application des concepts de cryptographie. (Via Coursera)</li>
+                    <li><strong>Mathematics for Computer Science</strong> <span class="cert-date">01/08/26</span> : Validée avec 88,75 % de moyenne. Maîtrise de l'arithmétique binaire et des bases de numération (décimale, octale, hexadécimale), de l'analyse des séquences (suites arithmétiques et géométriques), et des démonstrations par récurrence (induction). Ces fondations théoriques renforcent l'analyse algorithmique et l'application des concepts de cryptographie. (Via Coursera)</li>
                 </ul>
                 <br>
                 <a href="Diplome_UniversityOfLondon.pdf" target="_blank" class="diploma-link">→ Voir le diplôme (PDF)</a>
             </div>
             <div class="card">
-                <h4>University of Colorado Boulder</h4>
+                <h4>University of Colorado System</h4>
                 <ul>
-                    <li><strong>Applied Cryptography</strong> : Validée avec 90 % de moyenne. Maîtrise de la cryptanalyse classique (analyse fréquentielle, Vigenère), de l'implémentation d'algorithmes asymétriques (RSA, Rho de Pollard), de l'évaluation de la robustesse des fonctions de hachage (collisions, paradoxe des anniversaires) et de la modélisation des menaces cryptographiques. (Via Coursera)</li>
+                    <li><strong>Classical Cryptosystems and Core Concepts</strong> (spécialisation Applied Cryptography) <span class="cert-date">31/07/26</span> : Validée avec 90 % de moyenne. Maîtrise de la cryptanalyse classique (analyse fréquentielle, Vigenère), de l'implémentation d'algorithmes asymétriques (RSA, Rho de Pollard), de l'évaluation de la robustesse des fonctions de hachage (collisions, paradoxe des anniversaires) et de la modélisation des menaces cryptographiques. (Via Coursera)</li>
                 </ul>
                 <br>
                 <a href="Diplome_ColoradoBoulder.pdf" target="_blank" class="diploma-link">→ Voir le diplôme (PDF)</a>
@@ -415,7 +434,7 @@
             <div class="card">
                 <h4>University Of Maryland</h4>
                 <ul>
-                    <li><strong>Hardware Security</strong> : Validée avec 87,14 % de moyenne. Maîtrise de l'analyse des attaques par canal latéral (SCA), détection et prévention des chevaux de Troie matériels, protection de la propriété intellectuelle (IP) et architecture de confiance (TPM, PUF, sécurité des FPGA). (Via Coursera)</li>
+                    <li><strong>Hardware Security</strong> <span class="cert-date">30/07/26</span> : Validée avec 87,14 % de moyenne. Maîtrise de l'analyse des attaques par canal latéral (SCA), détection et prévention des chevaux de Troie matériels, protection de la propriété intellectuelle (IP) et architecture de confiance (TPM, PUF, sécurité des FPGA). (Via Coursera)</li>
                 </ul>
                 <br>
                 <a href="Diplome_Maryland.pdf" target="_blank" class="diploma-link">→ Voir le diplôme (PDF)</a>
@@ -423,7 +442,7 @@
             <div class="card">
                 <h4>Stanford University</h4>
                 <ul>
-                    <li><strong>Cryptography I</strong> : Validée avec 92,17 % de moyenne. Maîtrise des algorithmes de chiffrement symétriques et asymétriques, protocoles d'échange de clés (Diffie-Hellman), RSA, MACs et fonctions de hachage. (Via Coursera)</li>
+                    <li><strong>Cryptography I</strong> <span class="cert-date">26/07/26</span> : Validée avec 92,17 % de moyenne. Maîtrise des algorithmes de chiffrement symétriques et asymétriques, protocoles d'échange de clés (Diffie-Hellman), RSA, MACs et fonctions de hachage. (Via Coursera)</li>
                 </ul>
                 <br>
                 <a href="Diplome_Stanford.pdf" target="_blank" class="diploma-link">→ Voir le diplôme (PDF)</a>
@@ -431,7 +450,7 @@
             <div class="card">
                 <h4>Yale University</h4>
                 <ul>
-                    <li><strong>Financial Markets</strong> : Validée avec 95,31 % de moyenne. Maîtrise de l'architecture des marchés financiers, finance comportementale, gestion des risques (CAPM), produits dérivés (options, contrats à terme) et cadres réglementaires. (Via Coursera)</li>
+                    <li><strong>Financial Markets</strong> <span class="cert-date">28/07/26</span> : Validée avec 95,31 % de moyenne. Maîtrise de l'architecture des marchés financiers, finance comportementale, gestion des risques (CAPM), produits dérivés (options, contrats à terme) et cadres réglementaires. (Via Coursera)</li>
                 </ul>
                 <br>
                 <a href="Diplome_Yale_MarcheFinancier.pdf" target="_blank" class="diploma-link">→ Voir le diplôme (PDF)</a>
@@ -439,10 +458,10 @@
             <div class="card">
                 <h4>Microsoft</h4>
                 <ul>
-                    <li><strong>AZ-900</strong> : Azure Fundamentals</li>
-                    <li><strong>MS-900</strong> : Microsoft 365 Fundamentals</li>
-                    <li><strong>SC-900</strong> : Security, Compliance, and Identity Fundamentals</li>
-                    <li><strong>Applied Skills</strong> : Microsoft Certified: Create, configure, and manage identities</li>
+                    <li><strong>AZ-900</strong> <span class="cert-date">30/09/25</span> : Azure Fundamentals</li>
+                    <li><strong>MS-900</strong> <span class="cert-date">14/11/25</span> : Microsoft 365 Fundamentals</li>
+                    <li><strong>SC-900</strong> <span class="cert-date">17/10/25</span> : Security, Compliance, and Identity Fundamentals</li>
+                    <li><strong>Applied Skills</strong> <span class="cert-date">27/05/26</span> : Microsoft Certified: Create, configure, and manage identities</li>
                 </ul>
                 <div class="badge-container">
                     <img src="AZ900-badgeMICRO.png" alt="Badge AZ900" class="badge-img">
@@ -454,8 +473,9 @@
             <div class="card">
                 <h4>Fortinet</h4>
                 <ul>
-                    <li><strong>Certification Fortinet (Introduction to the Threat Landscape 3.0)</strong> : Maîtrise des fondamentaux de la cybersécurité et de la gestion des menaces (Cyber Threat Intelligence).</li>
-                    <li><strong>Certification Fortinet (Getting Started in Cybersecurity 3.0)</strong> : Maîtrise des fondamentaux de la cybersécurité, incluant l'architecture Zero Trust (ZTNA), le modèle SASE, les opérations de sécurité (SIEM/SOAR), la sécurité réseau (SD-WAN) et la gestion des menaces.</li>
+                    <li><strong>Certification Fortinet (Introduction to the Threat Landscape 3.0)</strong> <span class="cert-date">01/07/26</span> : Maîtrise des fondamentaux de la cybersécurité et de la gestion des menaces (Cyber Threat Intelligence).</li>
+                    <li><strong>Certification Fortinet (Getting Started in Cybersecurity 3.0)</strong> <span class="cert-date">02/07/26</span> : Maîtrise des fondamentaux de la cybersécurité, incluant l'architecture Zero Trust (ZTNA), le modèle SASE, les opérations de sécurité (SIEM/SOAR), la sécurité réseau (SD-WAN) et la gestion des menaces.</li>
+                    <li><strong>Fortinet Certified Fundamentals in Cybersecurity</strong> <span class="cert-date">18/07/26</span></li>
                 </ul>
                 <div class="badge-container">
                     <img src="Fortinet-badge.png" alt="Badge Fortinet" class="badge-img">
@@ -466,12 +486,12 @@
             <div class="card">
                 <h4>Autres Titres & Sensibilisations</h4>
                 <ul>
-                    <li><strong>CNIL</strong> : MOOC Atelier RGPD (Maîtrise des principes fondamentaux du RGPD et sécurisation des données)</li>
-                    <li><strong>Certification Journée d'Immersion Orion</strong> : Sensibilisation Défense Nationale</li>
-                    <li><strong>SensCyber</strong> : Sensibilisation à la sécurité du numérique</li>
-                    <li><strong>INRS</strong> : Attestation de réussite - Notions essentielles sur les troubles musculosquelettiques (TMS)</li>
-                   <li><strong>MOOC OSINT-FR</strong> : Initiation à l'investigation en sources ouvertes</li> 
-                   <li><strong>Basel Institute On Governance</strong> : Open-Source Intelligence (OSINT) - ICAR</li> 
+                    <li><strong>CNIL</strong> <span class="cert-date">2026</span> : MOOC Atelier RGPD (Maîtrise des principes fondamentaux du RGPD et sécurisation des données)</li>
+                    <li><strong>Certification Journée d'Immersion Orion</strong> <span class="cert-date">28/03/26</span> : Sensibilisation Défense Nationale</li>
+                    <li><strong>SensCyber</strong> <span class="cert-date">29/04/26</span> : Sensibilisation à la sécurité du numérique</li>
+                    <li><strong>INRS</strong> <span class="cert-date">22/07/26</span> : Attestation de réussite - Notions essentielles sur les troubles musculosquelettiques (TMS)</li>
+                   <li><strong>MOOC OSINT-FR</strong> <span class="cert-date">23/07/26</span> : Initiation à l'investigation en sources ouvertes</li> 
+                   <li><strong>Basel Institute On Governance</strong> <span class="cert-date">23/07/26</span> : Open-Source Intelligence (OSINT) - ICAR</li> 
                 </ul>
                 <div class="badge-container">
                     <img src="rgpd-badge.png" alt="Badge RGPD" class="badge-img">
@@ -489,7 +509,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- Script pour le bouton "Retour en haut" -->
