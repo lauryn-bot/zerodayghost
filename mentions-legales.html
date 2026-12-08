@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions légales | Lauryn Hecque--Nascimento</title>
+    <meta name="description" content="Mentions légales et informations sur les données personnelles du portfolio de Lauryn Hecque--Nascimento.">
+    <meta name="robots" content="noindex">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --primary: #050a14;
+            --secondary: #38bdf8;
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --bg-card: #0f172a;
+            --accent-card-border: rgba(56, 189, 248, 0.2);
+            --accent-badge: #1e293b;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-badge); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        nav {
+            background-color: var(--bg-card);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            flex-wrap: wrap;
+            width: fit-content;
+            margin: 20px auto 0 auto;
+            border-radius: 50px;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--secondary); }
+
+        section {
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: auto;
+            flex: 1;
+            width: 100%;
+        }
+
+        h3 {
+            border-left: 5px solid var(--secondary);
+            padding-left: 20px;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid var(--accent-card-border);
+            margin-bottom: 25px;
+        }
+
+        h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p, li { color: var(--text-dim); font-size: 0.95rem; }
+        p { margin: 0 0 12px 0; }
+        p:last-child { margin-bottom: 0; }
+        strong { color: var(--text-main); }
+
+        ul { margin: 0 0 12px 0; padding-left: 20px; }
+        li { margin-bottom: 6px; }
+
+        a.inline-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a.inline-link:hover { text-decoration: underline; }
+
+        .updated {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            background-color: var(--secondary);
+            color: var(--primary);
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        #backToTop:hover {
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: var(--bg-card);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0 auto;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
+
+        @media (max-width: 768px) {
+            body, html { overflow-x: hidden; }
+            nav { width: 95%; padding: 12px 10px; gap: 8px; border-radius: 12px; }
+            nav a { font-size: 0.75rem; }
+            section { padding: 40px 5%; }
+            h3 { font-size: 1.8rem; text-align: center; }
+            .card { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
+        <a href="competences-certif.html">Compétences &amp; Certif</a>
+        <a href="projets.html">Projets</a>
+        <a href="writeups.html">Write-Ups</a>
+        <a href="outils-veille.html">Outils &amp; Veille</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="experiences-diplomes.html">Expériences &amp; Diplômes</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <section id="mentions">
+        <h3>Mentions légales</h3>
+
+        <div class="card">
+            <h4>Éditrice du site</h4>
+            <p>
+                Ce site est un portfolio personnel, édité à titre non professionnel par
+                <strong>Lauryn Hecque--Nascimento</strong>, étudiante en BTS SIO option SISR,
+                qui en est aussi la directrice de la publication.
+            </p>
+            <p>
+                Contact : <a class="inline-link" href="mailto:hecquelauryn@proton.me">hecquelauryn@proton.me</a>
+            </p>
+        </div>
+
+        <div class="card">
+            <h4>Hébergeur</h4>
+            <p>
+                <strong>GitHub, Inc.</strong> (service GitHub Pages)<br>
+                88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis<br>
+                <a class="inline-link" href="https://github.com" target="_blank" rel="noopener">github.com</a>
+            </p>
+        </div>
+
+        <div class="card">
+            <h4>Propriété intellectuelle</h4>
+            <p>
+                Sauf mention contraire, les textes, rapports, schémas et captures d'écran de ce site sont
+                réalisés par l'éditrice. Leur reproduction nécessite son accord préalable.
+            </p>
+            <p>
+                Les noms, logos, badges et certificats d'organismes tiers (plateformes de formation,
+                éditeurs de logiciels, organisateurs de compétitions) restent la propriété de leurs détenteurs
+                et ne sont affichés que pour illustrer le parcours de l'éditrice.
+            </p>
+        </div>
+
+        <div class="card">
+            <h4>Données personnelles</h4>
+            <ul>
+                <li>
+                    <strong>Aucun cookie, aucune mesure d'audience :</strong> ce site ne dépose pas de cookie
+                    et n'utilise pas d'outil de statistiques.
+                </li>
+                <li>
+                    <strong>Hébergement :</strong> GitHub enregistre l'adresse IP des visiteurs de ses sites
+                    GitHub Pages pour des raisons de sécurité. Voir la
+                    <a class="inline-link" href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a>.
+                </li>
+                <li>
+                    <strong>Page d'accueil :</strong> l'animation de fond utilise la bibliothèque particles.js,
+                    chargée depuis le réseau jsDelivr. Votre navigateur se connecte donc à ce service lors de la visite.
+                </li>
+                <li>
+                    <strong>Formulaire de contact :</strong> il ouvre votre propre messagerie (lien « mailto »).
+                    Le site ne stocke aucune donnée. Les messages reçus servent uniquement à vous répondre et ne
+                    sont jamais transmis à des tiers.
+                </li>
+            </ul>
+            <p>
+                Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos
+                données en écrivant à <a class="inline-link" href="mailto:hecquelauryn@proton.me">hecquelauryn@proton.me</a>.
+                Vous pouvez aussi adresser une réclamation à la
+                <a class="inline-link" href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.
+            </p>
+        </div>
+
+        <div class="card">
+            <h4>Liens externes</h4>
+            <p>
+                Ce site contient des liens vers d'autres sites (plateformes de formation, réseaux sociaux,
+                vérification de certificats). L'éditrice n'est pas responsable de leur contenu.
+            </p>
+        </div>
+
+        <p class="updated">Dernière mise à jour : 08/12/2026</p>
+    </section>
+
+    <button id="backToTop" title="Retour en haut">↑</button>
+
+    <footer>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
+    </footer>
+
+    <script>
+        const backToTopBtn = document.getElementById("backToTop");
+        window.addEventListener("scroll", () => {
+            backToTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        });
+        backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+</html>
