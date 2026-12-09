@@ -9,7 +9,7 @@
     <meta name="description" content="Write-Up du CTF Deep Threats (DGA) - Chapitre 5 : Une drôle de fleur. DOCINT, CTI et Énumération CMS.">
     <meta property="og:title" content="Write-Up Deep Threats - Chapitre 5">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png"> : à remettre quand tu auras une vraie image -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -51,11 +51,11 @@
 
         /* --- BARRE DE NAVIGATION --- */
         nav {
-            background-color: var(--bg-card); padding: 12px 10px; display: flex; justify-content: center; gap: 8px; 
+            background-color: var(--bg-card); padding: 12px 25px; display: flex; justify-content: center; gap: 15px;
             position: sticky; top: 20px; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: 95%; max-width: 900px; margin: 20px auto 0 auto; border-radius: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: fit-content; margin: 20px auto 0 auto; border-radius: 50px;
         }
-        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; padding: 5px 10px; }
+        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
         nav a:hover, nav a.active { color: var(--secondary); }
 
         /* --- CONTENEUR DU RAPPORT --- */
@@ -149,9 +149,13 @@
 
         footer { background-color: var(--bg-card); text-align: center; padding: 20px; border-top: 1px solid rgba(56, 189, 248, 0.1); margin-top: auto; }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
         @media (max-width: 768px) {
             body, html { overflow-x: hidden; }
+            nav { width: 95%; padding: 12px 10px; gap: 8px; border-radius: 12px; }
+            nav a { font-size: 0.75rem; }
             article { padding: 20px; }
             h1 { font-size: 1.6rem; word-wrap: break-word; }
             .chapter-nav { flex-direction: column; }
@@ -164,8 +168,9 @@
 
     <div id="particles-js"></div>
 
-     <nav>
+    <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html" class="active">Write-Ups</a>
@@ -181,6 +186,7 @@
         <article>
             <h1>Chapitre 5 : Une drôle de fleur</h1>
             <div class="chapter-meta">
+                CTF Deep Threats (DGA &amp; Campus OSINT) · Septembre 2026 · En duo (équipe OsFantaPatos)<br>
                 Cyber Threat Intelligence (CTI), analyse de documents (DOCINT) et énumération Web (EASM) sur l'Institut Lotus.
             </div>
 
@@ -244,7 +250,7 @@
                     <strong>Question :</strong> Qui est le créateur de ce site ?
                 </div>
                 <div class="methodology">
-                    <strong>💻 Méthodologie EASM (Attaque de Surface) :</strong> Le site de l'Institut repose sur un CMS (système de gestion de contenu) type WordPress. L'une des failles classiques de configuration (Information Disclosure) permet d'énumérer les utilisateurs du site en modifiant l'URL. En testant le paramètre d'auteur, le site redirige vers le profil du créateur, révélant son nom.
+                    <strong>💻 Méthodologie EASM (gestion de la surface d'attaque externe) :</strong> Le site de l'Institut repose sur un CMS (système de gestion de contenu) type WordPress. L'une des failles classiques de configuration (Information Disclosure) permet d'énumérer les utilisateurs du site en modifiant l'URL. En testant le paramètre d'auteur, le site redirige vers le profil du créateur, révélant son nom.
                 </div>
                 <div class="code-block">
 https://institut-lotus.online<span class="highlight">/?author=5</span>
@@ -254,7 +260,6 @@ https://institut-lotus.online<span class="highlight">/?author=5</span>
 
             <!-- NAVIGATION CHAPITRES -->
             <div class="chapter-nav">
-                <!-- Lien vers le chapitre précédent (qu'on créera) -->
                 <a href="dt-chapitre4.html" class="btn-nav">← Précédent (Chapitre 4)</a>
                 <a href="writeups.html" class="btn-nav" style="background: transparent; border-color: rgba(255,255,255,0.2); color: var(--text-dim);">Sommaire</a>
                 <!-- Lien vers le chapitre 6 -->
@@ -267,7 +272,7 @@ https://institut-lotus.online<span class="highlight">/?author=5</span>
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <script>

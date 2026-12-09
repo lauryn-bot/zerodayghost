@@ -10,7 +10,7 @@
     <meta property="og:title" content="Projet VPN IPsec | Lauryn Hecque--Nascimento">
     <meta property="og:description" content="Déploiement et sécurisation d'une infrastructure réseau avec IPsec.">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE.png"> : à remettre quand tu auras une vraie image -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -149,6 +149,18 @@
 
         p { color: var(--text-main); font-size: 1.05rem; }
 
+        .project-meta {
+            margin: -10px 0 20px 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .project-meta span {
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
         .mission-box {
             background-color: rgba(56, 189, 248, 0.05);
             border-left: 4px solid var(--secondary);
@@ -250,6 +262,8 @@
             margin-top: auto;
         }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
     </style>
 </head>
 <body>
@@ -259,6 +273,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -273,23 +288,26 @@
 
         <article>
             <h1>Compte-rendu : VPN Site-to-Site IPsec</h1>
+            <p class="project-meta">04/03/2026 <span>· Maquette réalisée sous Cisco Packet Tracer</span></p>
             
             <div class="mission-box">
                 <strong>OBJECTIF :</strong> Interconnecter deux réseaux locaux distants (LAN A et LAN C) de manière sécurisée via un tunnel chiffré traversant un réseau non sécurisé (Internet/WAN).
             </div>
 
             <h2>1. Infrastructure et Topologie</h2>
-            <p>Le projet repose sur trois routeurs Cisco 1941. Le routeur R2 simule le fournisseur d'accès Internet (ISP), tandis que R1 et R3 sont les passerelles de sécurité des deux sites distants.</p>
+            <p>Le projet a été réalisé sous Cisco Packet Tracer. Il repose sur trois routeurs Cisco 1941 : le routeur R2 simule le fournisseur d'accès Internet (ISP), tandis que R1 et R3 sont les passerelles de sécurité des deux sites distants.</p>
             
             <h3>Configuration matérielle</h3>
             <p>Chaque routeur a été équipé d'un module <code>HWIC-2T</code> pour permettre les liaisons séries simulant le WAN.</p>
             <div class="img-container">
                 <img src="HWIC-2T_ROUTEUR1.png" alt="Configuration matérielle R1">
-                <span class="img-caption">Vue physique du routeur R1 avec le module HWIC-2T installé.</span>
+                <span class="img-caption">Vue physique du routeur R1 dans Packet Tracer, avec le module HWIC-2T installé.</span>
             </div>
 
             <h3>Plan d'adressage</h3>
             <p>Les interfaces ont été configurées avec des IP statiques pour établir la connectivité de base avant le montage du tunnel.</p>
+            <!-- CONSEIL : ajoute ici un petit tableau (équipement, interface, adresse IP, masque) :
+                 un vrai plan d'adressage se lit plus vite que trois captures. -->
             <div class="img-container">
                 <div class="img-row">
                     <img src="configuration_des_interfaces-R1.png" alt="Interfaces R1">
@@ -312,7 +330,9 @@
             <p>La configuration s'est déroulée en deux phases majeures :</p>
             <ul>
                 <li><strong>Phase 1 (ISAKMP) :</strong> Définition de l'algorithme de chiffrement (AES), de l'authentification (Pre-shared key) et du groupe Diffie-Hellman.</li>
-                <li><strong>Phase 2 (IPsec) :</strong> Création du <code>transform-set</code> et de la <code>crypto map</code> pour l'encapsulation des données.</li>
+                <li><strong>Phase 2 (IPsec) :</strong> Création de l'ACL qui désigne le trafic à chiffrer (entre LAN A et LAN C), du <code>transform-set</code>, puis de la <code>crypto map</code>, appliquée sur l'interface WAN de R1 et de R3.</li>
+                <!-- À VÉRIFIER avec « show running-config » sur R1 et R3 : numéro de l'ACL (ligne « match address »)
+                     et interface où la crypto map est appliquée. Tu peux les citer ici. -->
             </ul>
 
             <h2>3. Validation et Tests de Chiffrement</h2>
@@ -325,12 +345,14 @@
                 </div>
                 <span class="img-caption">Configuration IP statique des terminaux finaux.</span>
             </div>
+            <!-- À COMPLÉTER : le texte parle d'un ping entre PC-A et PC-C, mais aucune capture ne le montre.
+                 Ajoute la capture du ping réussi depuis PC-A vers 192.168.3.3. -->
 
             <h3>Preuve de chiffrement (Encapsulation/Décapsulation)</h3>
             <p>L'analyse des compteurs de sécurité confirme que le trafic passe bien par le tunnel chiffré. On observe que les paquets sont encapsulés et chiffrés à l'envoi, puis décapsulés et déchiffrés à la réception.</p>
             
             <div class="img-container">
-                <img src="chiffrement_des_données(encaps et decaps).png" alt="Statistiques IPsec">
+                <img src="chiffrement_des_données(encaps%20et%20decaps).png" alt="Statistiques IPsec">
                 <span class="status-ok">Succès : #pkts encaps: 7 | #pkts decaps: 6. Le tunnel est opérationnel.</span>
             </div>
 
@@ -341,7 +363,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Rapport technique généré par Lauryn Hecque--Nascimento - Spécialité SISR</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- SCRIPTS UI/UX -->

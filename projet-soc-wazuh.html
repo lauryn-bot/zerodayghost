@@ -9,7 +9,7 @@
     <meta property="og:title" content="Projet Mini-SOC Wazuh | Lauryn H-N">
     <meta property="og:description" content="Construction d'un SOC de A à Z : SIEM, Sysmon, Threat Intel et SOAR.">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE.png"> : à remettre quand tu auras une vraie image -->
 
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
 
@@ -49,7 +49,6 @@
 
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        /* --- BARRE DE NAVIGATION --- */
         /* --- BARRE DE NAVIGATION --- */
         nav {
             background-color: var(--bg-card);
@@ -142,6 +141,8 @@
 
         footer { background-color: var(--bg-card); text-align: center; padding: 20px; border-top: 1px solid rgba(56, 189, 248, 0.1); margin-top: auto; }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
@@ -159,8 +160,9 @@
 
     <div id="particles-js"></div>
 
-     <nav>
+    <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -175,7 +177,7 @@
 
         <article>
             <h1>Déploiement d'un Mini-SOC Wazuh</h1>
-            <div class="authors">Projet réalisé en binôme avec Mehdi BEN MOULAY</div>
+            <div class="authors">23/09/2026 · Projet personnel réalisé en binôme avec Mehdi BEN MOULAY</div>
             
             <div>
                 <span class="badge">Blue Team</span>
@@ -188,6 +190,8 @@
             <div class="mission-box">
                 <strong>OBJECTIF :</strong> Concevoir et déployer une infrastructure complète de surveillance, de détection et de réponse aux incidents (SOC) sur un parc hybride, afin de contrer des attaques réalistes.
             </div>
+
+            <p><strong>Ma contribution :</strong> rédaction des règles de détection Wazuh et du rapport technique.</p>
 
             <h2>1. Architecture & Télémétrie Avancée</h2>
             <p>Le projet repose sur un cluster <strong>Wazuh</strong> (Manager, Indexer, Dashboard) déployé sur Ubuntu Server, chargé de superviser des endpoints Windows 11 et Debian 13.</p>
@@ -208,6 +212,9 @@
             <h3>Création de Règle Sur-Mesure</h3>
             <p>Suite à la simulation d'une attaque de persistance (T1547.001 - Registry Run Keys), nous avons rédigé une règle de détection personnalisée en XML, exploitant le moteur d'expressions régulières <code>PCRE2</code> pour déclencher une alerte critique :</p>
 
+            <!-- À VÉRIFIER : dans le ruleset Wazuh, 61613 correspond à Sysmon Event 11 (FileCreate), qui n'a pas de champ targetObject.
+                 Seules 61614 (Event 12) et 61615 (Event 13) concernent le registre. Prépare ta réponse si le jury te demande pourquoi 61613 est là,
+                 ou retire-le (dans Wazuh ET ici) après avoir retesté la règle. -->
             <div class="code-block">&lt;!-- Règle de détection SOC personnalisée : Persistance Run --&gt;
 &lt;rule id="100005" level="12"&gt;
   &lt;if_sid&gt;61613, 61614, 61615&lt;/if_sid&gt;
@@ -230,7 +237,6 @@
             </ul>
 
             <div class="img-container">
-                <!-- Remplacer par ta capture d'écran de l'alerte Discord (Page 11 du PDF) -->
                 <img src="attackdiscord.png" alt="Alerte Discord SOC Wazuh">
                 <span class="img-caption">Notification Rich Embed envoyée dynamiquement par le script Python sur le canal de réponse à incident.</span>
             </div>
@@ -239,7 +245,7 @@
             <p>Ce projet grandeur nature m'a permis de comprendre les rouages complexes du métier d'analyste SOC et d'ingénieur détection. Il a également mis en lumière des limites techniques réelles (SPOF lié à l'instance unique, quotas d'API), ouvrant la voie à de futures améliorations comme la mise en place d'un cluster en haute disponibilité.</p>
 
             <div style="text-align: center; margin-top: 40px;">
-                <a href="Rapport_Mini-SOC_BlueScop (1).pdf" target="_blank" class="back-link" style="background-color: var(--secondary); color: var(--primary);">
+                <a href="Rapport_Mini-SOC_BlueScop%20(1).pdf" target="_blank" rel="noopener" class="back-link" style="background-color: var(--secondary); color: var(--primary);">
                     Consulter le rapport technique complet (PDF)
                 </a>
             </div>
@@ -251,7 +257,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Projet technique réalisé par Lauryn Hecque--Nascimento - Spécialité SISR</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- SCRIPTS UI/UX -->

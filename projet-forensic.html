@@ -10,7 +10,7 @@
     <meta property="og:title" content="Projet Forensic OSINT | Lauryn H-N">
     <meta property="og:description" content="Investigation numérique, collecte de données en sources ouvertes et géolocalisation.">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE.png"> : à remettre quand tu auras une vraie image -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -55,7 +55,6 @@
             z-index: -1; 
         }
 
-        /* --- BARRE DE NAVIGATION --- */
         /* --- BARRE DE NAVIGATION --- */
         nav {
             background-color: var(--bg-card);
@@ -163,6 +162,18 @@
             margin-bottom: 20px;
         }
 
+        .project-meta {
+            margin: -10px 0 20px 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .project-meta span {
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
         .mission-box {
             background-color: rgba(56, 189, 248, 0.05);
             border-left: 4px solid var(--secondary);
@@ -241,6 +252,8 @@
             margin-top: auto;
         }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
     </style>
 </head>
 <body>
@@ -250,6 +263,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -264,6 +278,7 @@
 
         <article>
             <h1>Compte-rendu : Atelier Forensic OSINT/GeoINT</h1>
+            <p class="project-meta">20/05/2026 <span>· Atelier CyberSup</span></p>
             
             <div>
                 <span class="badge">Forensics</span>
@@ -277,10 +292,12 @@
             </div>
 
             <h2>1. Contexte et Méthodologie</h2>
-            <p>Ce projet s'est déroulé dans le cadre d'un atelier de mise en pratique. Il a nécessité l'application d'une méthode de recherche rigoureuse pour trier les informations pertinentes, formuler des hypothèses et les vérifier techniquement.</p>
+            <p>Ce projet s'est déroulé le 20 mai 2026, dans le cadre d'un atelier pratique CyberSup. Il a nécessité l'application d'une méthode de recherche rigoureuse pour trier les informations pertinentes, formuler des hypothèses et les vérifier techniquement.</p>
             
             <h3>Environnement de travail</h3>
             <p>Afin de mener à bien les recherches de manière fiable, l'environnement nécessitait l'utilisation de navigateurs paramétrés pour l'investigation et de divers outils d'extraction de métadonnées.</p>
+            <!-- CONSEIL : nomme ici les outils que tu as vraiment utilisés (navigateur, outil EXIF, recherche inversée…).
+                 Le jury te demandera lesquels. -->
 
             <h3>Processus d'analyse</h3>
             <p>La méthode a suivi les étapes suivantes :</p>
@@ -318,7 +335,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Rapport technique généré par Lauryn Hecque--Nascimento - Spécialité SISR</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- SCRIPTS UI/UX -->

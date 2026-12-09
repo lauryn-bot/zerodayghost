@@ -35,8 +35,8 @@
         body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--primary); color: var(--text-main); line-height: 1.6; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
         #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
 
-        nav { background-color: var(--bg-card); padding: 12px 10px; display: flex; justify-content: center; gap: 8px; position: sticky; top: 20px; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.6); border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: 95%; max-width: 900px; margin: 20px auto 0 auto; border-radius: 15px; }
-        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; padding: 5px 10px; }
+        nav { background-color: var(--bg-card); padding: 12px 25px; display: flex; justify-content: center; gap: 15px; position: sticky; top: 20px; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.6); border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: fit-content; margin: 20px auto 0 auto; border-radius: 50px; }
+        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
         nav a:hover, nav a.active { color: var(--secondary); }
 
         section { padding: 40px 5%; max-width: 900px; margin: auto; flex: 1; width: 100%; }
@@ -67,16 +67,19 @@
 
         footer { background-color: var(--bg-card); text-align: center; padding: 20px; border-top: 1px solid rgba(56, 189, 248, 0.1); margin-top: auto; }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
-        @media (max-width: 768px) { body, html { overflow-x: hidden; } article { padding: 20px; } h1 { font-size: 1.6rem; word-wrap: break-word; } h2 { flex-direction: column; align-items: flex-start; gap: 5px; } .challenge-box { padding: 15px; } }
+        @media (max-width: 768px) { body, html { overflow-x: hidden; } nav { width: 95%; padding: 12px 10px; gap: 8px; border-radius: 12px; } nav a { font-size: 0.75rem; } article { padding: 20px; } h1 { font-size: 1.6rem; word-wrap: break-word; } h2 { flex-direction: column; align-items: flex-start; gap: 5px; } .challenge-box { padding: 15px; } }
     </style>
 </head>
 <body>
 
     <div id="particles-js"></div>
 
-     <nav>
+    <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html" class="active">Write-Ups</a>
@@ -92,7 +95,7 @@
         <article>
             <h1>Défis Flash : DGSE</h1>
             <div class="chapter-meta">
-                Source : LinkedIn (Officiel DGSE) | Événement : Cybermois | Type : Cryptographie visuelle
+                Date : Octobre 2026 | Source : LinkedIn (Officiel DGSE) | Événement : Cybermois | Type : Cryptographie visuelle
             </div>
 
             <!-- CHALLENGE DGSE -->
@@ -108,17 +111,20 @@
                 <p>La résolution de ce type de défi institutionnel requiert un grand sens de l'observation pour séparer le <em>signal</em> du <em>bruit</em>. De nombreux éléments à l'écran ont été placés intentionnellement par la DGSE pour agir comme des <strong>Red Herrings</strong> (pistes trompeuses).</p>
 
                 <p><strong>1. L'élimination des fausses pistes :</strong><br>
-                Lors de ma première phase d'analyse (IMINT), j'ai repéré plusieurs éléments suspects qui auraient pu composer le mot de passe :
+                Lors de ma première phase d'analyse (IMINT), j'ai repéré plusieurs éléments suspects qui auraient pu composer le mot de passe :</p>
                 <ul>
                     <li>Le hashtag <code>#CybeRENSemble</code> avec le mot <strong>REN</strong> en majuscule.</li>
                     <li>Un grand <strong>069</strong> sur l'écran de droite (qui correspond à la lettre <strong>E</strong> en valeur décimale ASCII).</li>
                     <li>Le dossier <strong>Cyber</strong> sur le bureau virtuel.</li>
                     <li>La date système affichée en bas à droite : <strong>01/10/2026</strong>.</li>
                 </ul>
-                Cependant, aucun de ces éléments n'était le mot de passe final.</p>
+                <p>Cependant, aucun de ces éléments n'était le mot de passe final.</p>
 
                 <p><strong>2. L'extraction du signal (Cryptographie) :</strong><br>
                 Le véritable indice se trouvait discrètement dissimulé en bas de l'écran de gauche, sous la forme d'une fine ligne de pixels ressemblant à du code Morse.<br>
+                <!-- À CORRIGER : en Morse international, « -.-. . ... / -.. . » se lit « CES DE », alors que le décodage cité commence par « CEST PRTIT ».
+                     « C'EST » s'écrit « -.-. . ... - ». Remplace par le vrai début du motif que tu as transcrit,
+                     ou écris « début du motif : » si ce n'est qu'un extrait. -->
                 Après transcription méticuleuse du motif <code>(-.-. . ... / -.. .)</code>, j'ai passé la chaîne dans un décodeur. La traduction brute a donné un résultat parasité (<em>"CEST PRTIT POUR LE MOIS DE LA CLCER RETROULEYT NOS OFFRES DANS LE DOMANIA SUR NOTRE INTERTET"</em>), témoignant probablement d'une légère distorsion graphique de l'image.</p>
 
                 <p><strong>3. La déduction logique finale :</strong><br>
@@ -138,7 +144,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <script>

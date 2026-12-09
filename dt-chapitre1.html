@@ -9,7 +9,7 @@
     <meta name="description" content="Write-Up du CTF Deep Threats (DGA) - Chapitre 1 : À vos marques. Règles d'engagement et contexte.">
     <meta property="og:title" content="Write-Up Deep Threats - Chapitre 1">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE_DE_PREVISUALISATION.png"> : à remettre quand tu auras une vraie image -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -51,11 +51,11 @@
 
         /* --- BARRE DE NAVIGATION --- */
         nav {
-            background-color: var(--bg-card); padding: 12px 10px; display: flex; justify-content: center; gap: 8px; 
+            background-color: var(--bg-card); padding: 12px 25px; display: flex; justify-content: center; gap: 15px;
             position: sticky; top: 20px; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: 95%; max-width: 900px; margin: 20px auto 0 auto; border-radius: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.2); flex-wrap: wrap; width: fit-content; margin: 20px auto 0 auto; border-radius: 50px;
         }
-        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; padding: 5px 10px; }
+        nav a { color: var(--text-dim); text-decoration: none; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
         nav a:hover, nav a.active { color: var(--secondary); }
 
         /* --- CONTENEUR DU RAPPORT --- */
@@ -150,10 +150,14 @@
 
         footer { background-color: var(--bg-card); text-align: center; padding: 20px; border-top: 1px solid rgba(56, 189, 248, 0.1); margin-top: auto; }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
             body, html { overflow-x: hidden; }
+            nav { width: 95%; padding: 12px 10px; gap: 8px; border-radius: 12px; }
+            nav a { font-size: 0.75rem; }
             article { padding: 20px; }
             h1 { font-size: 1.6rem; word-wrap: break-word; }
             .chapter-nav { flex-direction: column; }
@@ -166,8 +170,9 @@
 
     <div id="particles-js"></div>
 
-     <nav>
+    <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html" class="active">Write-Ups</a>
@@ -183,6 +188,7 @@
         <article>
             <h1>Chapitre 1 : À vos marques</h1>
             <div class="chapter-meta">
+                CTF Deep Threats (DGA &amp; Campus OSINT) · Septembre 2026 · En duo (équipe OsFantaPatos)<br>
                 Phase de préparation, assimilation des Règles d'Engagement (RoE) et du système de scoring.
             </div>
 
@@ -232,7 +238,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <script>

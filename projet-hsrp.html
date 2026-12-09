@@ -10,7 +10,7 @@
     <meta property="og:title" content="Projet Haute Disponibilité (HSRP) | Lauryn H-N">
     <meta property="og:description" content="Garantir la continuité de service d'une passerelle et éliminer les SPOF.">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="URL_DE_TON_IMAGE.png">
+    <!-- <meta property="og:image" content="URL_DE_TON_IMAGE.png"> : à remettre quand tu auras une vraie image -->
 
     <!-- Script Particles.js -->
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -54,7 +54,6 @@
             left: 0;
             z-index: -1; 
         }
-
 
         /* --- BARRE DE NAVIGATION --- */
         nav {
@@ -163,6 +162,18 @@
             margin-bottom: 20px;
         }
 
+        .project-meta {
+            margin: -10px 0 20px 0;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .project-meta span {
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
         .mission-box {
             background-color: rgba(56, 189, 248, 0.05);
             border-left: 4px solid var(--secondary);
@@ -261,6 +272,8 @@
             margin-top: auto;
         }
         footer p { margin: 0 auto; font-size: 0.9rem; color: var(--text-dim); }
+        footer a { color: var(--text-dim); }
+        footer a:hover { color: var(--secondary); }
     </style>
 </head>
 <body>
@@ -270,6 +283,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
+        <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -284,6 +298,7 @@
 
         <article>
             <h1>Compte-rendu : Haute Disponibilité (HSRP)</h1>
+            <p class="project-meta">06/07/2026 <span>· Projet personnel en binôme</span></p>
             
             <div>
                 <span class="badge">Réseaux</span>
@@ -296,6 +311,8 @@
                 <strong>OBJECTIF :</strong> Garantir la continuité de service de la passerelle du VLAN 10 en éliminant tout point de défaillance unique (SPOF) grâce à l'implémentation du protocole HSRP.
             </div>
 
+            <p><strong>Ma contribution :</strong> conception de l'architecture Cisco, configuration de la connectivité et des sous-interfaces, puis validation technique avec le test de basculement (failover).</p>
+
             <h2>1. Architecture et Topologie</h2>
             <p>L'infrastructure repose sur deux routeurs Cisco ISR 2911 configurés en redondance et un switch Catalyst 2960. L'objectif est d'assurer un basculement transparent pour les utilisateurs finaux.</p>
             
@@ -306,6 +323,9 @@
 
             <h2>2. Configuration Technique</h2>
 
+            <!-- À CORRIGER : les deux captures ci-dessous (R_Prcpl_Showstandbybrief / R_Snd_Showstandbybrief) sont des « show standby brief »,
+                 et ce sont les mêmes que dans la partie « Test de basculement ». Remplace-les par des captures de
+                 « show ip interface brief » si tu les as, sinon supprime cette sous-partie. -->
             <h3>Vérification de l'adressage (Interface Brief)</h3>
             <p>Cette étape permet de valider que les interfaces physiques et logiques sont correctement configurées et actives (UP/UP) sur les deux routeurs.</p>
             <div class="img-container">
@@ -327,16 +347,20 @@
             </div>
 
             <h3>Résolution d'incident (Troubleshooting)</h3>
-            <p>Lors de la phase de test, un conflit "Split-Brain" est apparu. L'analyse des ports via <code>show cdp neighbors</code> a révélé que les liaisons entre les routeurs et le switch étaient en mode "Access". Le passage des interfaces du switch en mode <strong>Trunk</strong> a résolu la problématique en autorisant les paquets HSRP.</p>
+            <p>Lors de la phase de test, un conflit "Split-Brain" est apparu : les deux routeurs se déclaraient <code>Active</code> en même temps. La commande <code>show cdp neighbors</code> a permis d'identifier les ports du switch reliés à chaque routeur. La vérification de ces ports a ensuite montré qu'ils étaient en mode "Access" : les trames étiquetées du VLAN 10 (802.1Q), qui transportent les messages HSRP, ne passaient donc pas d'un routeur à l'autre. Le passage de ces interfaces en mode <strong>Trunk</strong> a résolu le problème.</p>
+            <!-- À PRÉCISER : écris la commande avec laquelle tu as vu le mode Access
+                 (show interfaces switchport, show interfaces trunk ou show running-config). -->
             
             <div class="img-container">
                 <img src="switch_cdp.png" alt="Troubleshooting CDP">
-                <span class="img-caption">Analyse du voisinage via la commande 'show cdp neighbors' sur le switch pour identifier la configuration des ports.</span>
+                <span class="img-caption">Analyse du voisinage via la commande 'show cdp neighbors' sur le switch pour identifier les ports reliés aux routeurs.</span>
             </div>
 
             <h2>3. Automatisation et Validation</h2>
             
             <h3>Scripting d'automatisation</h3>
+            <!-- À VÉRIFIER : si c'est ton binôme qui a écrit ce script, remplace « j'ai développé » par « mon binôme a développé ».
+                 Le jury pose ses questions sur ce que tu dis avoir fait toi-même. -->
             <p>Afin de fiabiliser les tests de connectivité, j'ai développé un script Python. Il automatise la vérification de la disponibilité du réseau et la validation des changements d'état lors du basculement (Failover).</p>
             <div class="img-container">
                 <img src="script_python.png" alt="Script Python">
@@ -344,6 +368,9 @@
             </div>
 
             <h3>Test de basculement (Failover)</h3>
+            <!-- À COMPLÉTER : ces captures montrent l'état normal (Active / Standby), pas le basculement lui-même.
+                 Ajoute si possible : 1) une capture après « shutdown » de l'interface du routeur principal (le secondaire passe Active) ;
+                 2) une capture après « no shutdown » (le principal reprend la main grâce à la préemption). -->
             <p>La validation finale consistait à vérifier l'état du protocole sur les deux équipements. Le routeur principal est bien en état <code>Active</code>, tandis que le secondaire est en <code>Standby</code>.</p>
             
             <div class="img-container">
@@ -361,7 +388,7 @@
     <button id="backToTop" title="Retour en haut">↑</button>
 
     <footer>
-        <p>Rapport technique généré par Lauryn Hecque--Nascimento - Spécialité SISR</p>
+        <p>Tous droits réservés, 2026 - Lauryn HECQUE--NASCIMENTO · <a href="mentions-legales.html">Mentions légales</a></p>
     </footer>
 
     <!-- SCRIPTS UI/UX -->
