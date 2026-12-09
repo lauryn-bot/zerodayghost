@@ -38,21 +38,20 @@
 
         /* ---------- Navigation (identique aux autres pages) ---------- */
         nav {
+            background-color: var(--bg-card);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
             position: sticky;
             top: 20px;
             z-index: 1000;
-            display: flex;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 22px;
             width: fit-content;
-            max-width: 95%;
-            margin: 20px auto 0;
-            padding: 15px 30px;
-            background: var(--bg-card);
-            border: 1px solid var(--accent-card-border);
+            margin: 20px auto 0 auto;
             border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
 
         nav a {
@@ -62,11 +61,12 @@
             font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: color 0.3s ease;
+            transition: 0.3s;
         }
 
-        nav a:hover,
-        nav a.active { color: var(--secondary); }
+        nav a:hover {
+            color: var(--secondary);
+        }
 
         /* ---------- En-tête de la page ---------- */
         .hero {
@@ -455,7 +455,7 @@
 
     <nav>
         <a href="index.html">Accueil</a>
-        <a href="bts-sio.html" class="active" aria-current="page">BTS SIO</a>
+        <a href="bts-sio.html" aria-current="page">BTS SIO</a>
         <a href="competences-certif.html">Compétences &amp; Certif</a>
         <a href="projets.html">Projets</a>
         <a href="writeups.html">Write-Ups</a>
@@ -488,7 +488,12 @@
             alternance : chaque étape m'a permis de passer des notions vues en cours à des missions
             concrètes sur un vrai système d'information.
         </p>
-        <!-- À COMPLÉTER : 2 ou 3 phrases sur ce que tu as appris et sur ce que tu vises -->
+        <p>
+            Mon stage m'a fait découvrir le support de proximité et la relation avec les utilisateurs.
+            L'alternance chez Hartwood m'apprend à gérer un parc dans un environnement Microsoft cloud
+            et à traiter des demandes en autonomie, du ticket jusqu'à la clôture. Après le BTS, je vise
+            un Bachelor pour approfondir la cybersécurité défensive.
+        </p>
 
         <ol class="timeline">
             <li>
@@ -516,7 +521,9 @@
             Au sein du Support IT de Hartwood, j'interviens sur un environnement Microsoft cloud :
             identités, postes de travail et services Microsoft 365. Depuis septembre 2026, j'ai traité
             65 tickets dans l'outil de support SWIPE et participé à deux projets de renouvellement de postes.
-            <!-- À COMPLÉTER sans information confidentielle : secteur d'activité, taille de l'entreprise, organisation du service -->
+            Hartwood est un groupe de conseil composé de plusieurs filiales : le Support IT équipe et
+            accompagne les collaborateurs et les consultants de l'ensemble de ces entités.
+            <!-- Fais valider cette dernière phrase par ton tuteur avant publication -->
         </p>
 
         <div class="grid">
@@ -701,7 +708,7 @@
                     virtualisé sous VMware Workstation, pour une PME fictive de 40 collaborateurs.
                 </p>
                 <ul>
-                    <li><strong>Ma contribution :</strong> <!-- À COMPLÉTER : ce que TU as fait dans le binôme --></li>
+                    <li><strong>Ma contribution :</strong> rédaction des règles de détection Wazuh et du rapport technique.</li>
                 </ul>
                 <div class="comp-badges">
                     <span class="badge">Travailler en mode projet</span>
@@ -721,9 +728,11 @@
                     Suppression du point de défaillance unique de la passerelle du VLAN 10 avec deux routeurs
                     en HSRP, et script Python de test de la bascule.
                 </p>
+                <!-- À COMPLÉTER puis décommenter : ce que TU as fait dans le binôme
                 <ul>
-                    <li><strong>Ma contribution :</strong> <!-- À COMPLÉTER : ce que TU as fait dans le binôme --></li>
+                    <li><strong>Ma contribution :</strong> …</li>
                 </ul>
+                -->
                 <div class="comp-badges">
                     <span class="badge">Gérer le patrimoine informatique</span>
                 </div>
@@ -977,9 +986,9 @@
             <div class="card">
                 <h4>Projet professionnel</h4>
                 <ul>
-                    <li><strong>Poursuite d'études :</strong> Bachelor <!-- À COMPLÉTER : spécialité et écoles visées --></li>
+                    <li><strong>Poursuite d'études :</strong> Bachelor, pour approfondir la cybersécurité défensive et l'administration des infrastructures <!-- Précise la spécialité et l'école quand tu les connais --></li>
                     <li><strong>Projet :</strong> mini-entreprise d'audit d'exposition externe et de durcissement (EASM, Blue Team)</li>
-                    <li><strong>Besoins de formation :</strong> <!-- À COMPLÉTER : certifications ou compétences que tu veux acquérir --></li>
+                    <li><strong>Besoins de formation :</strong> certifications Microsoft MD-102 (administration des postes avec Intune) et SC-300 (identités dans Entra ID), dans le prolongement de mon alternance, et consolidation de l'administration Linux <!-- Adapte selon tes vrais objectifs --></li>
                 </ul>
             </div>
         </div>
