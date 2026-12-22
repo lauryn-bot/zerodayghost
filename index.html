@@ -157,15 +157,25 @@
 
         /* --- STYLES DU NOUVEAU DASHBOARD OSINT/CTF --- */
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .platform-card { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--accent-card-border); padding: 20px; border-radius: 8px; transition: 0.3s; display: flex; flex-direction: column; }
-        .platform-card:hover { border-color: var(--secondary); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2); }
+        /* Chaque carte a sa couleur (--c), reprise de sa carte dans « Résultats CTF & Plateformes » */
+        .platform-card { --c: var(--secondary); background: rgba(15, 23, 42, 0.6); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); padding: 20px; border-radius: 8px; transition: 0.3s; display: flex; flex-direction: column; }
+        .platform-card:hover { border-color: var(--c); transform: translateY(-3px); box-shadow: 0 5px 15px color-mix(in srgb, var(--c) 25%, transparent); }
         .platform-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
-        .platform-icon { width: 45px; height: 45px; border-radius: 8px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid var(--accent-card-border); }
+        .platform-icon { width: 45px; height: 45px; border-radius: 8px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
         .platform-info h4 { margin: 0; color: #fff; font-size: 1.1rem; }
-        .platform-info span { color: var(--secondary); font-size: 0.85rem; font-weight: 600; }
+        .platform-info span { color: var(--c); font-size: 0.85rem; font-weight: 600; }
         .platform-desc { color: var(--text-dim); font-size: 0.9rem; flex-grow: 1; margin-bottom: 15px; }
-        .platform-link { color: var(--secondary); text-decoration: none; font-size: 0.9rem; font-weight: bold; transition: 0.2s; }
+        .platform-stats { color: var(--c); font-size: 0.85rem; font-weight: 600; margin: -5px 0 15px 0; }
+        .platform-link { color: var(--c); text-decoration: none; font-size: 0.9rem; font-weight: bold; transition: 0.2s; }
         .platform-link:hover { text-decoration: underline; }
+
+        .platform-card.thm { --c: #65a30d; }        /* vert foncé (≠ vert du CTF Gouverneur militaire de Paris) */
+        .platform-card.osintopia { --c: #fa15c8; }  /* rose/violet, comme la carte Résultats */
+        .platform-card.osintfr { --c: #7dd3fc; }    /* bleu clair */
+        .platform-card.cybersup { --c: #fb923c; }   /* orange */
+        .platform-card.yap { --c: #03af7c; }        /* turquoise, comme la carte Résultats */
+        .platform-card.oscarzulu { --c: #f87171; }  /* rouge plus clair que Icare & AEGIS */
+        .platform-card.violet { --c: #a855f7; }     /* violet (OSINT Industries) */
 
         .ctf-list { display: flex; flex-direction: column; gap: 20px; }
         .ctf-card { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--accent-card-border); border-left: 4px solid var(--secondary); padding: 25px; border-radius: 8px; transition: 0.3s; }
@@ -275,7 +285,7 @@
         <h4 style="color: #fff; margin-bottom: 20px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">Mes Plateformes</h4>
         <div class="dashboard-grid">
             
-            <div class="platform-card">
+            <div class="platform-card thm">
                 <div class="platform-header">
                     <div class="platform-icon">☁️</div>
                     <div class="platform-info">
@@ -286,7 +296,7 @@
                 <div class="platform-desc">Mon terrain de jeu principal pour la Blue Team. Top 5% mondial, +100 salles de hacking et défense résolues.</div>
                 <a href="https://tryhackme.com/p/ZeroDayGhostNull" target="_blank" class="platform-link">Voir le profil →</a>
             </div>
-                <div class="platform-card">
+                <div class="platform-card osintopia">
                 <div class="platform-header">
                     <div class="platform-icon">📃</div>
                     <div class="platform-info">
@@ -298,7 +308,7 @@
                 <a href="https://challenges.osintopia.fr/user" target="_blank" class="platform-link">Voir le profil →</a>
             </div>
 
-            <div class="platform-card">
+            <div class="platform-card osintfr">
                 <div class="platform-header">
                     <div class="platform-icon">🔎</div>
                     <div class="platform-info">
@@ -310,7 +320,7 @@
                 <a href="https://ctf.challenge-osint.fr/user" class="platform-link">Voir le profil →</a>
             </div>
 
-            <div class="platform-card">
+            <div class="platform-card cybersup">
                 <div class="platform-header">
                     <div class="platform-icon">🎯</div>
                     <div class="platform-info">
@@ -321,7 +331,7 @@
                 <div class="platform-desc">Participation aux ateliers Forensic et OSINT pour perfectionner mes méthodes de traçabilité numérique.</div>
                 <a href="projet-forensic.html" class="platform-link">Voir les projets liés →</a>
             </div>
-                <div class="platform-card">
+                <div class="platform-card yap">
                 <div class="platform-header">
                     <div class="platform-icon">👾</div>
                     <div class="platform-info">
@@ -332,7 +342,7 @@
                 <div class="platform-desc">Plateforme d'investigation immersive orientée Renseignement en Sources Ouvertes (ROSO), Cyber Threat Intelligence (CTI) et logique déductive. </div>
                 <a href="https://youareplayer.com/profile" target="_blank" class="platform-link">Voir le profil →</a>
             </div>
-                <div class="platform-card">
+                <div class="platform-card oscarzulu">
                 <div class="platform-header">
                     <div class="platform-icon">🦏</div>
                     <div class="platform-info">
@@ -341,6 +351,19 @@
                     </div>
                 </div>
                 <div class="platform-desc">Résolution de challs via un serveur Discord. </div>
+            </div>
+
+            <div class="platform-card violet">
+                <div class="platform-header">
+                    <div class="platform-icon">🕵️</div>
+                    <div class="platform-info">
+                        <h4>OSINT Industries</h4>
+                        <span>Z3r0D4y_Gh05t</span>
+                    </div>
+                </div>
+                <div class="platform-desc">Plateforme CTF d'OSINT Industries : des challenges d'investigation chaque semaine, de difficulté progressive, avec un classement public.</div>
+                <div class="platform-stats">3 challenges réussis · 9 pts</div>
+                <a href="https://ctf.osint.industries/user" target="_blank" class="platform-link">Voir le profil →</a>
             </div>
         </div>
 
@@ -418,9 +441,7 @@
                 <div class="ctf-header">
                     <div class="ctf-title-group">
                         
-                        <!-- LE BADGE OFFICIEL (À remplacer par le tien si tu as une image) -->
                         <div class="ctf-icon-large" style="background: transparent; border: none;">
-                            <!-- N'hésite pas à mettre le logo de l'event à la place du placeholder -->
                             <img src="logo-bpifrance.jpg" alt="Badge Opération Culot" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.6)); transform: scale(1.2); border-radius: 8px;">
                         </div>
                         
@@ -539,7 +560,6 @@
                 <div class="ctf-header">
                     <div class="ctf-title-group">
                         <div class="ctf-icon-large" style="background: transparent; border: none; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px;">
-                            <!-- N'oublie pas de mettre le bon nom de ton logo YAP ici -->
                         <img src="Logo-YAP.png" alt="Logo YouArePlayer" style="width: 50px; height: 50px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6)); image-rendering: pixelated;">                        </div>
                         <div class="ctf-title">
                             <h4>YouArePlayer (YAP) - ARG & OSINT</h4>
@@ -569,7 +589,6 @@
                     
                     <!-- Le petit badge de la carte Pepsi -->
                     <div style="display: flex; align-items: center; gap: 10px; background: rgba(56, 189, 248, 0.08); padding: 5px 15px 5px 5px; border-radius: 30px; border: 1px solid rgba(56, 189, 248, 0.3);">
-                        <!-- Remplace le src par ton image de carte -->
                         <img src="pepsi_yap.png" alt="Collectible Card PEPSI" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--secondary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);">
                         <span style="color: #fff; font-size: 0.85rem; font-weight: 600;">Collectible : PEPSI</span>
                     </div> 
