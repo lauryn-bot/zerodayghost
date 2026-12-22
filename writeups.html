@@ -123,15 +123,15 @@
         /* --- THÈMES COULEURS (OscarZulu Rouge & DGSE Rose) --- */
         /* ======================================================== */
 
-        /* Thème OscarZulu (Rouge : #ef4444) */
-        .oz-header { background: rgba(239, 68, 68, 0.05) !important; border-color: rgba(82, 82, 82, 0.3) !important; }
-        .oz-title { color: #615c5c !important; }
-        .oz-card { border-left-color: #494343 !important; }
-        .oz-card:hover { border-color: #818181 !important; box-shadow: 0 10px 30px rgba(141, 141, 141, 0.2) !important; }
-        .oz-text { color: #b1b1b1 !important; }
-        .oz-badge { background: #c4c4c4 !important; border-color: rgba(116, 116, 116, 0.5) !important; }
-        .oz-btn { color: #afafaf !important; border-color: #858585 !important; background: rgba(172, 172, 172, 0.1) !important; }
-        .oz-btn:hover { background: #a3a3a3 !important; color: var(--primary) !important; box-shadow: 0 0 15px rgba(155, 155, 155, 0.4) !important; }
+        /* Thème OscarZulu (Rouge clair : #f87171, comme la carte de l'accueil) */
+        .oz-header { background: rgba(248, 113, 113, 0.05) !important; border-color: rgba(248, 113, 113, 0.3) !important; }
+        .oz-title { color: #f87171 !important; }
+        .oz-card { border-left-color: #f87171 !important; }
+        .oz-card:hover { border-color: #f87171 !important; box-shadow: 0 10px 30px rgba(248, 113, 113, 0.2) !important; }
+        .oz-text { color: #f87171 !important; }
+        .oz-badge { background: #f87171 !important; color: var(--primary) !important; font-weight: 600; border-color: rgba(248, 113, 113, 0.5) !important; }
+        .oz-btn { color: #f87171 !important; border-color: #f87171 !important; background: rgba(248, 113, 113, 0.1) !important; }
+        .oz-btn:hover { background: #f87171 !important; color: var(--primary) !important; box-shadow: 0 0 15px rgba(248, 113, 113, 0.4) !important; }
 
         /* Thème DGSE (Rose : #f92672) */
         .dgse-header { background: rgba(249, 38, 114, 0.05) !important; border-color: rgba(249, 38, 114, 0.3) !important; }
@@ -173,13 +173,23 @@
             .subtitle { text-align: center; }
             .ctf-header-box { flex-direction: column; text-align: center; }
         }
+    
+        /* Menu burger (téléphone) */
+        .nav-toggle { display: none; }
+        @media (max-width: 768px) {
+            nav { box-sizing: border-box; width: 95%; flex-direction: column; align-items: center; gap: 0; padding: 6px 15px; border-radius: 12px; }
+            .nav-toggle { display: block; background: none; border: none; color: var(--secondary); font-family: inherit; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 8px 12px; }
+            nav a { display: none; }
+            nav.open a { display: block; padding: 8px 0; font-size: 0.85rem; }
+        }
     </style>
 </head>
 <body>
 
     <div id="particles-js"></div>
 
-     <nav>
+     <nav id="menu">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
         <a href="index.html">Accueil</a>
         <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
@@ -275,7 +285,7 @@
         <!-- EN-TÊTE DU CTF : OSCARZULU (ROUGE)             -->
         <!-- ============================================== -->
         <div class="ctf-header-box oz-header" style="margin-top: 60px;">
-            <img src="oscar_zulu.png" alt="Logo OscarZulu" class="ctf-logo" onerror="this.src='https://via.placeholder.com/80/0f172a/38bdf8?text=OZ'">
+            <img src="oscar_zulu.png" alt="Logo OscarZulu" class="ctf-logo" onerror="this.src='https://via.placeholder.com/80/0f172a/f87171?text=OZ'">
             <div class="ctf-info">
                 <h2 class="oz-title">OscarZulu - OSINT & GEOINT</h2>
                 <p>Plateforme d'entraînement francophone dédiée aux défis de renseignement géolocalisé (GEOINT) et à l'exploitation de données ouvertes.</p>
@@ -344,7 +354,7 @@
                 </div>
                 <h4>Icare & AEGIS</h4>
                 <p>Du contrôle d'intégrité d'un paquet signé piégé (SHA-256, YARA, git forensics) jusqu'à l'attribution physique du matériel : injection MAVLink sur drone, trilatération RF et récupération de fichiers effacés sur carte SD.</p>
-                <a href="icare.html" class="btn-read icare-btn"> Lire le Write-Up</a>
+                <a href="icare.html" class="btn-read icare-btn"> Lire le retour d'expérience</a>
             </div>
 
         </div> <!-- FIN DE LA GRILLE ICARE -->
@@ -386,6 +396,20 @@
         backToTopBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
+    </script>
+    <script>
+        // Menu burger (téléphone)
+        (function () {
+            const nav = document.getElementById("menu");
+            const btn = nav.querySelector(".nav-toggle");
+            function setOpen(open) {
+                nav.classList.toggle("open", open);
+                btn.setAttribute("aria-expanded", open);
+                btn.textContent = open ? "✕ Fermer" : "☰ Menu";
+            }
+            btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+            nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+        })();
     </script>
 </body>
 </html>
