@@ -449,11 +449,21 @@
             h3 { font-size: 1.8rem; text-align: center; }
             .grid { grid-template-columns: 1fr; }
         }
+    
+        /* Menu burger (téléphone) */
+        .nav-toggle { display: none; }
+        @media (max-width: 768px) {
+            nav { box-sizing: border-box; width: 95%; flex-direction: column; align-items: center; gap: 0; padding: 6px 15px; border-radius: 12px; }
+            .nav-toggle { display: block; background: none; border: none; color: var(--secondary); font-family: inherit; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 8px 12px; }
+            nav a { display: none; }
+            nav.open a { display: block; padding: 8px 0; font-size: 0.85rem; }
+        }
     </style>
 </head>
 <body>
 
-    <nav>
+    <nav id="menu">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
         <a href="index.html">Accueil</a>
         <a href="bts-sio.html" aria-current="page">BTS SIO</a>
         <a href="competences-certif.html">Compétences &amp; Certif</a>
@@ -708,7 +718,7 @@
                     virtualisé sous VMware Workstation, pour une PME fictive de 40 collaborateurs.
                 </p>
                 <ul>
-                    <li><strong>Ma contribution :</strong> rédaction des règles de détection Wazuh et du rapport technique.</li>
+                    <li><strong>Ma contribution :</strong> déploiement de Sysmon et de l'agent Windows, simulation des attaques Atomic Red Team, rédaction des règles de détection Wazuh, configuration de l'Active Response, intégration de VirusTotal et rédaction du rapport technique.</li>
                 </ul>
                 <div class="comp-badges">
                     <span class="badge">Travailler en mode projet</span>
@@ -716,7 +726,7 @@
                 </div>
                 <div class="card-links">
                     <a class="project-link" href="projet-soc-wazuh.html">Compte rendu →</a>
-                    <a class="project-link" href="Rapport_Mini-SOC_BlueScop%20(1).pdf" target="_blank" rel="noopener">Rapport PDF →</a>
+                    <a class="project-link" href="Rapport_Mini-SOC_Wazuh.pdf" target="_blank" rel="noopener">Rapport PDF →</a>
                 </div>
             </article>
 
@@ -1006,6 +1016,20 @@
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+    </script>
+    <script>
+        // Menu burger (téléphone)
+        (function () {
+            const nav = document.getElementById("menu");
+            const btn = nav.querySelector(".nav-toggle");
+            function setOpen(open) {
+                nav.classList.toggle("open", open);
+                btn.setAttribute("aria-expanded", open);
+                btn.textContent = open ? "✕ Fermer" : "☰ Menu";
+            }
+            btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+            nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+        })();
     </script>
 </body>
 </html>

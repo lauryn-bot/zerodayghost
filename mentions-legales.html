@@ -171,11 +171,21 @@
             h3 { font-size: 1.8rem; text-align: center; }
             .card { padding: 22px; }
         }
+    
+        /* Menu burger (téléphone) */
+        .nav-toggle { display: none; }
+        @media (max-width: 768px) {
+            nav { box-sizing: border-box; width: 95%; flex-direction: column; align-items: center; gap: 0; padding: 6px 15px; border-radius: 12px; }
+            .nav-toggle { display: block; background: none; border: none; color: var(--secondary); font-family: inherit; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 8px 12px; }
+            nav a { display: none; }
+            nav.open a { display: block; padding: 8px 0; font-size: 0.85rem; }
+        }
     </style>
 </head>
 <body>
 
-    <nav>
+    <nav id="menu">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
         <a href="index.html">Accueil</a>
         <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences &amp; Certif</a>
@@ -237,8 +247,9 @@
                     <a class="inline-link" href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a>.
                 </li>
                 <li>
-                    <strong>Accueil, glossaire et write-ups :</strong> l'animation de fond utilise la bibliothèque particles.js,
-                    chargée depuis le réseau jsDelivr. Votre navigateur se connecte donc à ce service lors de la visite de ces pages.
+                    <strong>Animation de fond :</strong> plusieurs pages (dont l'accueil, le glossaire, les write-ups et les
+                    comptes-rendus de projets) utilisent la bibliothèque particles.js, chargée depuis le réseau jsDelivr.
+                    Votre navigateur se connecte donc à ce service lors de la visite de ces pages.
                 </li>
                 <li>
                     <strong>Formulaire de contact :</strong> il ouvre votre propre messagerie (lien « mailto »).
@@ -262,7 +273,7 @@
             </p>
         </div>
 
-        <p class="updated">Dernière mise à jour : 08/12/2026</p>
+        <p class="updated">Dernière mise à jour : 09/12/2026</p>
     </section>
 
     <button id="backToTop" title="Retour en haut">↑</button>
@@ -279,6 +290,20 @@
         backToTopBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
+    </script>
+    <script>
+        // Menu burger (téléphone)
+        (function () {
+            const nav = document.getElementById("menu");
+            const btn = nav.querySelector(".nav-toggle");
+            function setOpen(open) {
+                nav.classList.toggle("open", open);
+                btn.setAttribute("aria-expanded", open);
+                btn.textContent = open ? "✕ Fermer" : "☰ Menu";
+            }
+            btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+            nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+        })();
     </script>
 </body>
 </html>

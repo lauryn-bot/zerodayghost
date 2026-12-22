@@ -223,11 +223,21 @@
             section { padding: 40px 5%; }
             .contact-links { justify-content: center; }
         }
+    
+        /* Menu burger (téléphone) */
+        .nav-toggle { display: none; }
+        @media (max-width: 768px) {
+            nav { box-sizing: border-box; width: 95%; flex-direction: column; align-items: center; gap: 0; padding: 6px 15px; border-radius: 12px; }
+            .nav-toggle { display: block; background: none; border: none; color: var(--secondary); font-family: inherit; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 8px 12px; }
+            nav a { display: none; }
+            nav.open a { display: block; padding: 8px 0; font-size: 0.85rem; }
+        }
     </style>
 </head>
 <body>
 
-    <nav>
+    <nav id="menu">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
         <a href="index.html">Accueil</a>
         <a href="bts-sio.html">BTS SIO</a>
         <a href="competences-certif.html">Compétences & Certif</a>
@@ -279,7 +289,7 @@
 
     <section id="hobbies">
         <h3>Dashboard OSINT & CTF</h3>
-        <p class="subtitle" style="color: var(--text-dim); margin-bottom: 30px;">Aperçu de mes performances en compétition et de mon activité sur les plateformes d'entraînement cyber.</p>
+        <p class="subtitle" style="color: var(--text-dim); margin-bottom: 30px;">Aperçu de mes performances en compétition et de mon activité sur les plateformes d'entraînement cyber. <a href="methodologie-osint.html" style="color: var(--secondary); font-weight: 700; text-decoration: none; white-space: nowrap;">Ma méthodologie OSINT →</a></p>
         
         <!-- 1. MES PLATEFORMES -->
         <h4 style="color: #fff; margin-bottom: 20px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">Mes Plateformes</h4>
@@ -391,7 +401,7 @@
                   <div class="progress-container">
                     <div class="progress-stats">
                         <span>Progression</span>
-                        <span style="color: #aa0505;">90%</span>
+                        <span style="color: #f81d1d;">90%</span>
                     </div>
                     <div class="progress-bar-bg">
                         <!-- La width correspond au % -->
@@ -412,12 +422,12 @@
                         </div>
                         <div class="ctf-title">
                             <h4>"Perce le front numérique v2" - Gouverneur Militaire de Paris | AEGE</h4>
-                            <span>Octobre 2026 • Format : Trio</span>
+                            <span>Octobre 2026 • Format : Trio (Équipe Direction Générale des Suppositions Improbables)</span>
                             <div class="top-badge" style="background: rgba(6, 177, 15, 0.15); color: #06b10f; border: 1px solid rgba(8, 160, 21, 0.3);">Top 1%</div>
                         </div>
                     </div>
                     <div class="ctf-rank">
-                        <h4 style="color: #007706;">1ᵉʳ</h4>
+                        <h4 style="color: #009608;">1ᵉʳ</h4>
                         <span>sur 134 équipes</span>
                     </div>
                 </div>
@@ -447,7 +457,7 @@
                         
                         <div class="ctf-title">
                             <h4>"Opération Culot" - Bpifrance</h4>
-                            <span>Octobre 2026 • Format : Trio</span>
+                            <span>Octobre 2026 • Format : Trio (Équipe Direction Générale des Suppositions Improbables)</span>
                             <div class="top-badge" style="background: rgba(250, 204, 21, 0.15); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.3);">Top 1.5%</div>
                         </div>
                     </div>
@@ -478,11 +488,11 @@
                 <div style="margin-top: 20px;">
                     <a href="Certif_OpérationCulotBPiFrance.pdf" target="_blank" class="platform-link" style="color: #fc9904;">Certificat vérifié en pdf</a>
                     <span style="color: rgba(255,255,255,0.2); margin: 0 10px;">|</span>
-                    <a href="https://badgify.eu/badge/FzeBboA5B16MWUPFqkRf6e0CwO_qVaAX8k5vaN-xmCQiFZMW_UxhLNREGxztsPj9" target="_blank" class="platform-link" style="color: #af5521;">Certificat (Participant) vérifié en ligne</a>
+                    <a href="https://badgify.eu/badge/FzeBboA5B16MWUPFqkRf6e0CwO_qVaAX8k5vaN-xmCQiFZMW_UxhLNREGxztsPj9" target="_blank" class="platform-link" style="color: #c96226;">Certificat (Participant) vérifié en ligne</a>
                     <span style="color: rgba(255,255,255,0.2); margin: 0 10px;">|</span>
-                    <a href="https://badgify.eu/badge/UX0V1Oz6sgbxg4Sh9HVX5EhF0ikW4MStpp2piQcwnIjD6ZSXi9gFC4WDz8BcM8J2" target="_blank" class="platform-link" style="color: #af5521;">Certificat (Participant présentiel) vérifié en ligne</a>
+                    <a href="https://badgify.eu/badge/UX0V1Oz6sgbxg4Sh9HVX5EhF0ikW4MStpp2piQcwnIjD6ZSXi9gFC4WDz8BcM8J2" target="_blank" class="platform-link" style="color: #c96226;">Certificat (Participant présentiel) vérifié en ligne</a>
                     <span style="color: rgba(255,255,255,0.2); margin: 0 10px;">|</span>
-                    <a href="https://badgify.eu/badge/zCglZCVddZeyA6HFEhF63nZa6Yl8yJotsU3MGJDir3AzPRG87578cxy_iefeAtju" target="_blank" class="platform-link" style="color: #af5521;">Certificat (Finisher) vérifié en ligne</a>
+                    <a href="https://badgify.eu/badge/zCglZCVddZeyA6HFEhF63nZa6Yl8yJotsU3MGJDir3AzPRG87578cxy_iefeAtju" target="_blank" class="platform-link" style="color: #c96226;">Certificat (Finisher) vérifié en ligne</a>
                 </div>
             </div>
 
@@ -499,7 +509,7 @@
                         <div class="ctf-title">
                             <h4>"Deep Threats" - DGA & Campus OSINT</h4>
                             <span>Septembre 2026 • Format : Duo (Équipe OsFantaPatos)</span>
-                            <div class="top-badge" style="background: rgba(10, 0, 148, 0.15); color: #1431d3; border: 1px solid rgba(9, 0, 141, 0.3);">Top 38%</div>
+                            <div class="top-badge" style="background: rgba(10, 0, 148, 0.15); color: #5d74f0; border: 1px solid rgba(9, 0, 141, 0.3);">Top 38%</div>
                         </div>
                     </div>
                     <div class="ctf-rank">
@@ -520,7 +530,7 @@
                 <div style="margin-top: 20px;">
                     <a href="https://badgify.eu/verify?id=ID-ABECUQA" target="_blank" class="platform-link" style="color: #3e7e9b;">Certificat vérifié en ligne</a>
                      <span style="color: rgba(255,255,255,0.2); margin: 0 10px;">|</span>
-                    <a href="DeepThreatsOSINT_Certificat.png" target="_blank" class="platform-link" style="color: #145b77;">Certificat vérifié en pdf</a>
+                    <a href="DeepThreatsOSINT_Certificat.png" target="_blank" class="platform-link" style="color: #1e8ab4;">Certificat vérifié en pdf</a>
                     <span style="color: rgba(255,255,255,0.2); margin: 0 10px;">|</span>
                     <a href="writeups.html" class="platform-link">Lire mon Write-Up</a>
                 </div>
@@ -547,7 +557,7 @@
                 <div class="progress-container">
                     <div class="progress-stats">
                         <span>Progression des challenges (34 Solves)</span>
-                        <span style="color: #74037e;">Grade actuel : Trail hunter</span>
+                        <span style="color: #d906ec;">Grade actuel : Trail hunter</span>
                     </div>
                         <div class="progress-bar-bg">
                         <!-- La width correspond au % -->
@@ -714,6 +724,20 @@
                 behavior: "smooth"
             });
         });
+    </script>
+    <script>
+        // Menu burger (téléphone)
+        (function () {
+            const nav = document.getElementById("menu");
+            const btn = nav.querySelector(".nav-toggle");
+            function setOpen(open) {
+                nav.classList.toggle("open", open);
+                btn.setAttribute("aria-expanded", open);
+                btn.textContent = open ? "✕ Fermer" : "☰ Menu";
+            }
+            btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+            nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+        })();
     </script>
 </body>
 </html>
